@@ -1,46 +1,386 @@
-import Link from "next/link";
 
-const MyBorrowsPage = () => {
-  return (
-    <main className="min-h-screen bg-[#08120d] text-[#f4f1eb]">
-      <section className="border-b border-[#2a3931] bg-[#14211a] px-4 py-16 sm:py-20 md:py-24">
-        <div className="mx-auto max-w-7xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-            My Borrows
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useRequireAuth } from "@/lib/use-require-auth";
+import { apiFetch } from "@/lib/api-client";
+
+type User = {
+  name: string;
+  email: string;
+  image?: string;
+  photoURL?: string;
+};
+
+type Borrow = {
+  _id: string;
+  bookId: string;
+  title: string;
+  image?: string;
+  author?: string;
+  username: string;
+  email: string;
+  borrowedAt: string;
+  dueDate: string;
+  status: string;
+};
+
+export default function MyBorrowsPage() {
+  const router = useRouter();
+
+  // Better Auth session is the only source of identity for private data.
+  const { session, isPending } = useRequireAuth();
+
+  const [user, setUser] = useState<User | null>(null);
+  const [borrows, setBorrows] = useState<Borrow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [returningId, setReturningId] = useState<string | null>(null);
+  const [error, setError] = useState("");
+
+  // Get the logged-in user from the authenticated session only.
+  useEffect(() => {
+    if (isPending) return;
+
+    const sessionUser = session?.user;
+
+    if (sessionUser?.email) {
+      setUser({
+        name: sessionUser.name || "BookNook User",
+        email: sessionUser.email,
+        image: sessionUser.image || "",
+      });
+      return;
+    }
+
+    setUser(null);
+    setLoading(false);
+  }, [session, isPending]);
+
+  // Fetch borrowed books
+  useEffect(() => {
+    if (!user?.email) return;
+
+    let isMounted = true;
+
+    const fetchBorrows = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await apiFetch(
+          `http://localhost:5000/my-borrows?email=${encodeURIComponent(
+            user.email
+          )}`,
+          {
+            cache: "no-store",
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to load borrowed books");
+        }
+
+        if (isMounted) {
+          setBorrows(Array.isArray(data.borrows) ? data.borrows : []);
+        }
+      } catch (error) {
+        console.error("Fetch borrows error:", error);
+
+        if (isMounted) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load your borrowed books."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchBorrows();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [user]);
+
+  // Return a borrowed book
+  const handleReturnBook = async (borrowId: string) => {
+    if (!user?.email) return;
+
+    const confirmed = window.confirm(
+      "Are you sure you want to return this book?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setReturningId(borrowId);
+      setError("");
+
+      const response = await apiFetch("http://localhost:5000/return-book", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          borrowId,
+          email: user.email,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to return this book");
+      }
+
+      // Remove the returned book immediately from the active list
+      setBorrows((previous) =>
+        previous.filter((borrow) => borrow._id !== borrowId)
+      );
+
+      alert("Book returned successfully!");
+    } catch (error) {
+      console.error("Return book error:", error);
+
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while returning the book."
+      );
+    } finally {
+      setReturningId(null);
+    }
+  };
+
+  const formatDate = (date: string) => {
+    if (!date) return "—";
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) return "—";
+
+    return parsedDate.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  };
+
+  // Loading state
+  if (isPending || loading) {
+    return (
+      <main className="flex min-h-[65vh] items-center justify-center bg-[#0F172A] px-4 text-[#F8FAFC]">
+        <p className="text-[#94A3B8]">Loading your borrowed books...</p>
+      </main>
+    );
+  }
+
+  // Not logged in
+  if (!user) {
+    return (
+      <main className="flex min-h-[65vh] items-center justify-center bg-[#0F172A] px-4 text-center text-[#F8FAFC]">
+        <div>
+          <h1 className="font-serif text-3xl font-bold">
+            Please log in first
           </h1>
 
-          <p className="mt-5 text-base text-[#aaa9a2] sm:text-lg md:text-xl">
-            Books you are reading right now.
-          </p>
-        </div>
-      </section>
-
-      <section className="flex min-h-85 items-start justify-center px-4 pt-16 sm:pt-20">
-        <div className="flex flex-col items-center text-center">
-          <p className="text-lg text-[#aaa9a2] sm:text-xl">
-            You have no borrowed books.
+          <p className="mt-3 text-[#94A3B8]">
+            You need to log in to see your borrowed books.
           </p>
 
           <Link
-            href="/all-books"
-            className="mt-7 rounded-lg bg-[#92d19f] px-5 py-3 text-base font-medium text-[#10251a] transition hover:bg-[#a8d9b5]"
+            href="/log-in"
+            className="mt-6 inline-block rounded-lg bg-[#4F46E5] px-6 py-3 font-medium text-[#F8FAFC] hover:bg-[#4338CA]"
           >
-            Browse Books
+            Login
           </Link>
         </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="min-h-[65vh] bg-[#0F172A] text-[#F8FAFC]">
+      {/* Page heading */}
+      <section className="border-b border-[#334155] bg-[#1E293B] px-4 py-12 text-center">
+        <h1 className="font-serif text-4xl font-bold sm:text-5xl">
+          My Borrows
+        </h1>
+
+        <p className="mt-3 text-[#94A3B8]">
+          Books you are reading right now.
+        </p>
+      </section>
+
+      {/* Borrowed books */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        {error && (
+          <div className="mb-6 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 p-4 text-sm text-[#EF4444]">
+            {error}
+          </div>
+        )}
+
+        {borrows.length === 0 ? (
+          <div className="rounded-xl border border-[#334155] bg-[#1E293B] px-5 py-16 text-center">
+            <h2 className="font-serif text-2xl font-bold">
+              No borrowed books yet
+            </h2>
+
+            <p className="mt-3 text-[#94A3B8]">
+              Browse our collection and borrow a book you like.
+            </p>
+
+            <Link
+              href="/all-books"
+              className="mt-6 inline-block rounded-lg bg-[#4F46E5] px-6 py-3 font-medium text-[#F8FAFC] transition hover:bg-[#4338CA]"
+            >
+              Browse Books
+            </Link>
+          </div>
+        ) : (
+          <>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-serif text-2xl font-bold">
+                Your Borrowed Books
+              </h2>
+
+              <span className="rounded-full border border-[#334155] bg-[#1E293B] px-4 py-2 text-sm text-[#818CF8]">
+                {borrows.length} {borrows.length === 1 ? "Book" : "Books"}
+              </span>
+            </div>
+
+            {/* Desktop table */}
+            <div className="hidden overflow-hidden rounded-xl border border-[#334155] bg-[#1E293B] md:block">
+              <table className="w-full border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-[#334155] text-[#94A3B8]">
+                    <th className="px-5 py-5 font-medium">Image</th>
+                    <th className="px-5 py-5 font-medium">Title</th>
+                    <th className="px-5 py-5 font-medium">Borrow Date</th>
+                    <th className="px-5 py-5 font-medium">Return Date</th>
+                    <th className="px-5 py-5 text-right font-medium">
+                      Action
+                    </th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {borrows.map((book) => (
+                    <tr
+                      key={book._id}
+                      className="border-b border-[#334155] last:border-b-0 hover:bg-[#334155]"
+                    >
+                      <td className="px-5 py-4">
+                        {book.image ? (
+                          <img
+                            src={book.image}
+                            alt={book.title}
+                            className="h-20 w-14 rounded-md object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-20 w-14 items-center justify-center rounded-md bg-[#334155] text-xs text-[#94A3B8]">
+                            No image
+                          </div>
+                        )}
+                      </td>
+
+                      <td className="px-5 py-4 font-medium">
+                        <p>{book.title}</p>
+                        {book.author && (
+                          <p className="mt-1 text-sm text-[#94A3B8]">
+                            {book.author}
+                          </p>
+                        )}
+                      </td>
+
+                      <td className="px-5 py-4 text-[#94A3B8]">
+                        {formatDate(book.borrowedAt)}
+                      </td>
+
+                      <td className="px-5 py-4 text-[#94A3B8]">
+                        {formatDate(book.dueDate)}
+                      </td>
+
+                      <td className="px-5 py-4 text-right">
+                        <button
+                          onClick={() => handleReturnBook(book._id)}
+                          disabled={returningId === book._id}
+                          className="rounded-lg border border-[#334155] bg-[#1E293B] px-4 py-2 text-sm transition hover:border-[#818CF8] hover:text-[#818CF8] disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          {returningId === book._id
+                            ? "Returning..."
+                            : "Return Book"}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile cards */}
+            <div className="grid gap-4 md:hidden">
+              {borrows.map((book) => (
+                <article
+                  key={book._id}
+                  className="flex gap-4 rounded-xl border border-[#334155] bg-[#1E293B] p-4"
+                >
+                  {book.image ? (
+                    <img
+                      src={book.image}
+                      alt={book.title}
+                      className="h-32 w-24 shrink-0 rounded-lg object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-32 w-24 shrink-0 items-center justify-center rounded-lg bg-[#334155] text-xs text-[#94A3B8]">
+                      No image
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="break-words font-semibold">
+                      {book.title}
+                    </h3>
+
+                    {book.author && (
+                      <p className="mt-1 text-sm text-[#94A3B8]">
+                        {book.author}
+                      </p>
+                    )}
+
+                    <p className="mt-3 text-sm text-[#94A3B8]">
+                      Borrowed: {formatDate(book.borrowedAt)}
+                    </p>
+
+                    <p className="mt-1 text-sm text-[#94A3B8]">
+                      Return: {formatDate(book.dueDate)}
+                    </p>
+
+                    <button
+                      onClick={() => handleReturnBook(book._id)}
+                      disabled={returningId === book._id}
+                      className="mt-4 rounded-lg border border-[#334155] bg-[#1E293B] px-4 py-2 text-sm hover:border-[#818CF8] hover:text-[#818CF8] disabled:opacity-50"
+                    >
+                      {returningId === book._id
+                        ? "Returning..."
+                        : "Return Book"}
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
       </section>
     </main>
   );
-};
-
-export default MyBorrowsPage;
-
-
-
-
-
-
-
-
-
-
+}

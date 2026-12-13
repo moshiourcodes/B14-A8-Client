@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { apiFetch } from "@/lib/api-client";
 
 interface Book {
   _id: string;
@@ -28,7 +29,7 @@ export default function NewArrivals() {
   useEffect(() => {
     const fetchBooks = async () => {
       try {
-        const response = await fetch("http://localhost:5000/books", {
+        const response = await apiFetch("http://localhost:5000/books", {
           cache: "no-store",
         });
 
@@ -53,7 +54,7 @@ export default function NewArrivals() {
   }, []);
 
   return (
-    <section className="bg-[#0d1711] px-4 py-12 text-[#f4f1eb] sm:px-6 lg:px-10">
+    <section className="bg-[#0F172A] px-4 py-12 text-[#F8FAFC] sm:px-6 lg:px-10">
       <div className="mx-auto max-w-302.5">
         {/* Section Header */}
         <div className="mb-8 text-center">
@@ -61,14 +62,14 @@ export default function NewArrivals() {
             New Arrivals
           </h2>
 
-          <p className="mt-2 text-xs text-[#aaa9a2] sm:text-sm">
+          <p className="mt-2 text-xs text-[#94A3B8] sm:text-sm">
             The latest books added by our readers.
           </p>
         </div>
 
         {/* Loading */}
         {loading && (
-          <div className="py-20 text-center text-[#92cba0]">
+          <div className="py-20 text-center text-[#818CF8]">
             Loading new arrivals...
           </div>
         )}
@@ -79,10 +80,10 @@ export default function NewArrivals() {
             {books.map((book) => (
               <div
                 key={book._id}
-                className="group overflow-hidden rounded-md border border-[#303a33] bg-[#17231c] transition duration-300 hover:-translate-y-1 hover:border-[#92cba0]"
+                className="group overflow-hidden rounded-md border border-[#334155] bg-[#1E293B] transition duration-300 hover:-translate-y-1 hover:border-[#818CF8]"
               >
                 {/* Book Image */}
-                <div className="relative h-55 overflow-hidden bg-[#202923] sm:h-65 md:h-70">
+                <div className="relative h-55 overflow-hidden bg-[#1E293B] sm:h-65 md:h-70">
                   {book.image ? (
                     <Image
                       src={book.image}
@@ -93,7 +94,7 @@ export default function NewArrivals() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-xs text-[#aaa9a2]">
+                    <div className="flex h-full items-center justify-center text-xs text-[#94A3B8]">
                       No Image Available
                     </div>
                   )}
@@ -102,7 +103,7 @@ export default function NewArrivals() {
                 {/* Book Details */}
                 <div className="flex flex-col p-2.5">
                   {/* Category */}
-                  <span className="mb-2 w-fit rounded-full bg-[#26342b] px-2 py-0.5 text-[9px] text-[#c5d6c8]">
+                  <span className="mb-2 w-fit rounded-full bg-[#334155] px-2 py-0.5 text-[9px] text-[#F8FAFC]">
                     {book.category}
                   </span>
 
@@ -117,7 +118,7 @@ export default function NewArrivals() {
                   {/* Author */}
                   <p
                     title={book.author}
-                    className="mt-2 truncate text-[10px] text-[#aaa9a2] sm:text-xs"
+                    className="mt-2 truncate text-[10px] text-[#94A3B8] sm:text-xs"
                   >
                     by {book.author}
                   </p>
@@ -125,7 +126,7 @@ export default function NewArrivals() {
                   {/* View Details */}
                   <Link
                     href={`/all-books/${book._id}`}
-                    className="mt-2 flex h-7 items-center justify-center rounded bg-[#92cba0] text-[10px] font-medium text-[#10251a] transition hover:bg-[#a8d9b5] sm:text-xs"
+                    className="mt-2 flex h-7 items-center justify-center rounded bg-[#4F46E5] text-[10px] font-medium text-[#F8FAFC] transition hover:bg-[#4338CA] sm:text-xs"
                   >
                     View Details
                   </Link>
@@ -137,7 +138,7 @@ export default function NewArrivals() {
 
         {/* No Books */}
         {!loading && books.length === 0 && (
-          <p className="py-12 text-center text-sm text-[#aaa9a2]">
+          <p className="py-12 text-center text-sm text-[#94A3B8]">
             No books available yet.
           </p>
         )}
@@ -146,7 +147,7 @@ export default function NewArrivals() {
         <div className="mt-8 flex justify-center">
           <Link
             href="/all-books"
-            className="rounded-md border border-[#303a33] bg-[#17231c] px-4 py-2 text-xs font-medium text-[#f4f1eb] transition hover:border-[#92cba0] hover:bg-[#26342b]"
+            className="rounded-md border border-[#334155] bg-[#1E293B] px-4 py-2 text-xs font-medium text-[#F8FAFC] transition hover:border-[#818CF8] hover:bg-[#334155]"
           >
             See All Books
           </Link>

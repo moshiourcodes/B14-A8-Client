@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, Menu, X, Sun, UserRound } from "lucide-react";
+import { BookOpen, Menu, X, Sun, Moon, UserRound } from "lucide-react";
+
+import { authClient } from "@/lib/auth-client";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -13,89 +15,82 @@ const navLinks = [
   { name: "My Borrows", href: "/my-borrows" },
 ];
 
-type User = {
-  _id?: string;
-  name: string;
-  email: string;
-  photoURL?: string;
-};
-
 const Navbar = () => {
   const pathname = usePathname();
   const router = useRouter();
 
+  // Better Auth session
+  const { data: session, isPending } = authClient.useSession();
+
+  const user = session?.user;
+
   const [isOpen, setIsOpen] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
 
-  // Load logged-in user
+  // Load saved theme
   useEffect(() => {
-    const loadUser = () => {
-      const savedUser = localStorage.getItem("booknook-user");
+    const savedTheme = localStorage.getItem("booknook-theme");
 
-      if (!savedUser) {
-        setUser(null);
-        return;
-      }
-
-      try {
-        const parsedUser: User = JSON.parse(savedUser);
-
-        if (!parsedUser.name || !parsedUser.email) {
-          localStorage.removeItem("booknook-user");
-          setUser(null);
-          return;
-        }
-
-        setUser(parsedUser);
-      } catch {
-        localStorage.removeItem("booknook-user");
-        setUser(null);
-      }
-    };
-
-    loadUser();
-
-    window.addEventListener("booknook-auth-change", loadUser);
-    window.addEventListener("storage", loadUser);
-
-    return () => {
-      window.removeEventListener("booknook-auth-change", loadUser);
-      window.removeEventListener("storage", loadUser);
-    };
+    if (savedTheme === "light" || savedTheme === "dark") {
+      setTheme(savedTheme);
+      document.documentElement.classList.toggle("dark", savedTheme === "dark");
+    } else {
+      document.documentElement.classList.add("dark");
+    }
   }, []);
 
-  // Show all links when logged in.
-  // Show only Home and All Books when logged out.
+  // Change theme
+  const toggleTheme = () => {
+    const newTheme = theme === "dark" ? "light" : "dark";
+
+    setTheme(newTheme);
+    localStorage.setItem("booknook-theme", newTheme);
+
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
+  };
+
+  // Navigation links based on login status
   const visibleNavLinks = user
     ? navLinks
     : navLinks.filter(
         (link) => link.href === "/" || link.href === "/all-books",
       );
 
+  // Active link
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
+
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   // Logout
-  const handleLogout = () => {
-    localStorage.removeItem("booknook-user");
+  const handleLogout = async () => {
+    try {
+      await authClient.signOut();
 
-    setUser(null);
-    setProfileOpen(false);
-    setIsOpen(false);
+      setProfileOpen(false);
+      setIsOpen(false);
 
-    window.dispatchEvent(new Event("booknook-auth-change"));
-
-    router.push("/");
-    router.refresh();
+      router.push("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout error:", error);
+      alert("Unable to log out. Please try again.");
+    }
   };
 
+  // Avoid showing logged-out navigation while session loads
+  if (isPending) {
+    return (
+      <header className="sticky top-0 z-50 h-22 border-b border-[#334155] bg-[#0F172A]" />
+    );
+  }
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#26372c] bg-[#0b1510]">
+    <header className="sticky top-0 z-50 w-full border-b border-[#334155] bg-[#0F172A]">
       <nav className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
-        <div className="flex h-[88px] items-center justify-between">
+        <div className="flex h-22 items-center justify-between">
           {/* LOGO + DESKTOP NAVIGATION */}
           <div className="flex items-center">
             {/* LOGO */}
@@ -104,15 +99,15 @@ const Navbar = () => {
               onClick={() => setIsOpen(false)}
               className="flex shrink-0 items-center gap-3"
             >
-              <div className="flex h-[54px] w-[54px] items-center justify-center rounded-xl bg-[#9bd3a9]">
+              <div className="flex h-13.5 w-13.5 items-center justify-center rounded-xl bg-[#4F46E5]">
                 <BookOpen
                   size={28}
                   strokeWidth={2.2}
-                  className="text-[#10251a]"
+                  className="text-[#F8FAFC]"
                 />
               </div>
 
-              <span className="font-serif text-[27px] font-bold tracking-tight text-[#f4f1eb] sm:text-[30px]">
+              <span className="font-serif text-[27px] font-bold tracking-tight text-[#F8FAFC] sm:text-[30px]">
                 BookNook
               </span>
             </Link>
@@ -125,8 +120,8 @@ const Navbar = () => {
                   href={link.href}
                   className={`whitespace-nowrap text-[16px] font-medium transition-colors duration-200 xl:text-[17px] ${
                     isActive(link.href)
-                      ? "text-[#8fd39f]"
-                      : "text-[#aaa9a2] hover:text-[#8fd39f]"
+                      ? "text-[#818CF8]"
+                      : "text-[#94A3B8] hover:text-[#818CF8]"
                   }`}
                 >
                   {link.name}
@@ -137,13 +132,14 @@ const Navbar = () => {
 
           {/* RIGHT SIDE */}
           <div className="hidden items-center gap-8 lg:flex">
-            {/* THEME ICON */}
+            {/* THEME BUTTON */}
             <button
               type="button"
-              aria-label="Theme"
-              className="text-[#f4f1eb] transition hover:text-[#92cba0]"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="text-[#F8FAFC] transition hover:text-[#818CF8]"
             >
-              <Sun size={30} />
+              {theme === "dark" ? <Sun size={28} /> : <Moon size={26} />}
             </button>
 
             {user ? (
@@ -156,49 +152,56 @@ const Navbar = () => {
                   aria-expanded={profileOpen}
                   className="flex items-center justify-center"
                 >
-                  {user.photoURL ? (
+                  {user.image ? (
                     <img
-                      width={56}
-                      height={56}
-                      src={user.photoURL}
-                      alt={user.name}
-                      className="h-14 w-14 rounded-full border-4 border-[#344f3a] object-cover"
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
+                      src={user.image}
+                      alt={user.name || "User"}
+                      className="h-14 w-14 rounded-full border-4 border-[#334155] object-cover"
                     />
                   ) : (
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#344f3a] bg-[#202b25]">
-                      <UserRound size={32} className="text-[#f4f1eb]" />
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#334155] bg-[#1E293B]">
+                      <UserRound size={30} className="text-[#F8FAFC]" />
                     </div>
                   )}
                 </button>
 
                 {/* PROFILE DROPDOWN */}
                 {profileOpen && (
-                  <div className="absolute right-0 top-[68px] z-50 w-[360px] max-w-[calc(100vw-32px)] overflow-hidden rounded-2xl border border-[#303a33] bg-[#17231c] shadow-xl">
-                    <div className="border-b border-[#303a33] px-5 py-4">
-                      <p className="truncate text-[20px] font-medium text-[#aaa9a2]">
-                        {user.name}
-                      </p>
-                    </div>
-
-                    <Link
-                      href="/my-profile"
-                      onClick={() => setProfileOpen(false)}
-                      className="block px-5 py-4 text-xl text-[#f4f1eb] transition hover:bg-[#26372c]"
-                    >
-                      My Profile
-                    </Link>
-
+                  <>
                     <button
                       type="button"
-                      onClick={handleLogout}
-                      className="block w-full px-5 py-4 text-left text-xl text-[#f4f1eb] transition hover:bg-[#26372c]"
-                    >
-                      Logout
-                    </button>
-                  </div>
+                      aria-label="Close profile menu"
+                      onClick={() => setProfileOpen(false)}
+                      className="fixed inset-0 z-40 cursor-default"
+                    />
+
+                    <div className="absolute right-0 top-17 z-50 w-90 max-w-[calc(100vw-32px)] overflow-hidden rounded-2xl border border-[#334155] bg-[#1E293B] shadow-xl">
+                      <div className="border-b border-[#334155] px-5 py-4">
+                        <p className="truncate text-[20px] font-medium text-[#94A3B8]">
+                          {user.name}
+                        </p>
+                        <p className="mt-1 truncate text-sm text-[#94A3B8]">
+                          {user.email}
+                        </p>
+                      </div>
+
+                      <Link
+                        href="/my-profile"
+                        onClick={() => setProfileOpen(false)}
+                        className="block px-5 py-4 text-xl text-[#F8FAFC] transition hover:bg-[#334155]"
+                      >
+                        My Profile
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="block w-full px-5 py-4 text-left text-xl text-[#F8FAFC] transition hover:bg-[#334155]"
+                      >
+                        Logout
+                      </button>
+                    </div>
+                  </>
                 )}
               </div>
             ) : (
@@ -208,8 +211,8 @@ const Navbar = () => {
                   href="/log-in"
                   className={`rounded-xl border px-5 py-2.5 text-base font-medium transition ${
                     pathname === "/log-in"
-                      ? "border-[#92cba0] text-[#92cba0]"
-                      : "border-[#303a33] text-[#f4f1eb] hover:border-[#92cba0] hover:text-[#92cba0]"
+                      ? "border-[#818CF8] text-[#818CF8]"
+                      : "border-[#334155] text-[#F8FAFC] hover:border-[#818CF8] hover:text-[#818CF8]"
                   }`}
                 >
                   Login
@@ -217,10 +220,10 @@ const Navbar = () => {
 
                 <Link
                   href="/register"
-                  className={`rounded-xl px-5 py-2.5 text-base font-medium text-[#10251a] transition ${
+                  className={`rounded-xl px-5 py-2.5 text-base font-medium text-[#F8FAFC] transition ${
                     pathname === "/register"
-                      ? "bg-[#b5e3bd]"
-                      : "bg-[#9bd3a9] hover:bg-[#b5e3bd]"
+                      ? "bg-[#4338CA]"
+                      : "bg-[#4F46E5] hover:bg-[#4338CA]"
                   }`}
                 >
                   Register
@@ -234,7 +237,7 @@ const Navbar = () => {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#f4f1eb] transition hover:text-[#92cba0] lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#F8FAFC] transition hover:text-[#818CF8] lg:hidden"
           >
             {isOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
@@ -246,28 +249,38 @@ const Navbar = () => {
             isOpen ? "max-h-175 pb-5 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="flex flex-col gap-2 border-t border-[#26372c] pt-4">
+          <div className="flex flex-col gap-2 border-t border-[#334155] pt-4">
+            {/* MOBILE THEME BUTTON */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="flex items-center gap-3 rounded-lg px-4 py-3 text-left text-[#F8FAFC] hover:bg-[#334155]"
+            >
+              {theme === "dark" ? <Sun size={21} /> : <Moon size={21} />}
+              {theme === "dark" ? "Light Mode" : "Dark Mode"}
+            </button>
+
             {/* MOBILE PROFILE */}
             {user && (
-              <div className="mb-2 flex items-center gap-3 rounded-lg bg-[#17231c] p-3">
-                {user.photoURL ? (
+              <div className="mb-2 flex items-center gap-3 rounded-lg bg-[#1E293B] p-3">
+                {user.image ? (
                   <img
-                    src={user.photoURL}
-                    alt={user.name}
-                    width={48}
-                    height={48}
-                    className="h-12 w-12 rounded-full border-2 border-[#344f3a] object-cover"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
+                    src={user.image}
+                    alt={user.name || "User"}
+                    className="h-12 w-12 rounded-full border-2 border-[#334155] object-cover"
                   />
                 ) : (
-                  <UserRound size={38} className="text-[#f4f1eb]" />
+                  <UserRound size={38} className="text-[#F8FAFC]" />
                 )}
 
-                <p className="truncate text-sm font-semibold text-[#f4f1eb]">
-                  {user.name}
-                </p>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[#F8FAFC]">
+                    {user.name}
+                  </p>
+                  <p className="truncate text-xs text-[#94A3B8]">
+                    {user.email}
+                  </p>
+                </div>
               </div>
             )}
 
@@ -279,8 +292,8 @@ const Navbar = () => {
                 onClick={() => setIsOpen(false)}
                 className={`rounded-lg px-4 py-3 text-base font-medium transition-colors ${
                   isActive(link.href)
-                    ? "bg-[#9bd3a9]/10 text-[#9bd3a9]"
-                    : "text-[#aaa9a2] hover:bg-[#17251c] hover:text-[#9bd3a9]"
+                    ? "bg-[#818CF8]/10 text-[#818CF8]"
+                    : "text-[#94A3B8] hover:bg-[#334155] hover:text-[#818CF8]"
                 }`}
               >
                 {link.name}
@@ -293,7 +306,7 @@ const Navbar = () => {
                 <Link
                   href="/my-profile"
                   onClick={() => setIsOpen(false)}
-                  className="rounded-lg px-4 py-3 text-base text-[#f4f1eb] hover:bg-[#26372c]"
+                  className="rounded-lg px-4 py-3 text-base text-[#F8FAFC] hover:bg-[#334155]"
                 >
                   My Profile
                 </Link>
@@ -301,17 +314,17 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="rounded-lg px-4 py-3 text-left text-base text-red-400 hover:bg-red-400/10"
+                  className="rounded-lg px-4 py-3 text-left text-base text-[#EF4444] hover:bg-[#EF4444]/10"
                 >
                   Logout
                 </button>
               </>
             ) : (
-              <div className="mt-2 flex gap-3 border-t border-[#26372c] pt-4">
+              <div className="mt-2 flex gap-3 border-t border-[#334155] pt-4">
                 <Link
                   href="/log-in"
                   onClick={() => setIsOpen(false)}
-                  className="flex-1 rounded-xl border border-[#303a33] px-4 py-3 text-center font-medium text-[#f4f1eb] transition hover:border-[#92cba0]"
+                  className="flex-1 rounded-xl border border-[#334155] px-4 py-3 text-center font-medium text-[#F8FAFC] transition hover:border-[#818CF8]"
                 >
                   Login
                 </Link>
@@ -319,7 +332,7 @@ const Navbar = () => {
                 <Link
                   href="/register"
                   onClick={() => setIsOpen(false)}
-                  className="flex-1 rounded-xl bg-[#9bd3a9] px-4 py-3 text-center font-medium text-[#10251a] transition hover:bg-[#b5e3bd]"
+                  className="flex-1 rounded-xl bg-[#4F46E5] px-4 py-3 text-center font-medium text-[#F8FAFC] transition hover:bg-[#4338CA]"
                 >
                   Register
                 </Link>
@@ -333,3 +346,24 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
