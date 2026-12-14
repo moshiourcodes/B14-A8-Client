@@ -4,10 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
-/**
- * Client-side guard for private pages. Redirects unauthenticated visitors
- * to the login page, preserving the requested page as `callbackURL`.
- */
+
 export function useRequireAuth() {
   const { data: session, isPending } = authClient.useSession();
   const router = useRouter();
