@@ -69,21 +69,21 @@ export default function Hero() {
     >
       <div className="mx-auto flex h-full w-full max-w-350 items-center px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
         <div className="max-w-162.5">
-          <span className="mb-3 block text-xs font-bold tracking-[3px] text-[#818CF8] sm:text-sm">
+          <span className="mb-3 block text-xs font-bold tracking-[3px] text-accent sm:text-sm">
             {slide.subtitle}
           </span>
 
-          <h1 className="mb-4 font-serif text-4xl font-bold leading-[1.15] text-[#F8FAFC] sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="mb-4 font-serif text-4xl font-bold leading-[1.15] text-primary-foreground sm:text-5xl md:text-6xl lg:text-7xl">
             {slide.title}
           </h1>
 
-          <p className="mb-6 max-w-150 text-sm leading-7 text-[#F8FAFC]/85 sm:text-base sm:leading-8 md:text-lg">
+          <p className="mb-6 max-w-150 text-sm leading-7 text-primary-foreground/85 sm:text-base sm:leading-8 md:text-lg">
             {slide.description}
           </p>
 
           <Link
             href="/all-books"
-            className="inline-flex items-center justify-center rounded-2xl bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-[#F8FAFC] transition-all duration-300 hover:-translate-y-1 hover:bg-[#4338CA] sm:px-6 sm:py-3.5 sm:text-base"
+            className="inline-flex items-center justify-center rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-primary-hover sm:px-6 sm:py-3.5 sm:text-base"
           >
             Browse Books
           </Link>
@@ -93,7 +93,7 @@ export default function Hero() {
   );
 
   return (
-    <section className="relative h-105 w-full overflow-hidden bg-[#0F172A] sm:h-120 md:h-137.5 lg:h-150">
+    <section className="relative h-105 w-full overflow-hidden bg-background sm:h-120 md:h-137.5 lg:h-150">
       {mounted ? (
         <Swiper
           modules={[Pagination, Autoplay]}

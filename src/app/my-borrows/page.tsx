@@ -178,8 +178,8 @@ export default function MyBorrowsPage() {
   // Loading state
   if (isPending || loading) {
     return (
-      <main className="flex min-h-[65vh] items-center justify-center bg-[#0F172A] px-4 text-[#F8FAFC]">
-        <p className="text-[#94A3B8]">Loading your borrowed books...</p>
+      <main className="flex min-h-[65vh] items-center justify-center bg-background px-4 text-foreground">
+        <p className="text-muted-foreground">Loading your borrowed books...</p>
       </main>
     );
   }
@@ -187,19 +187,19 @@ export default function MyBorrowsPage() {
   // Not logged in
   if (!user) {
     return (
-      <main className="flex min-h-[65vh] items-center justify-center bg-[#0F172A] px-4 text-center text-[#F8FAFC]">
+      <main className="flex min-h-[65vh] items-center justify-center bg-background px-4 text-center text-foreground">
         <div>
           <h1 className="font-serif text-3xl font-bold">
             Please log in first
           </h1>
 
-          <p className="mt-3 text-[#94A3B8]">
+          <p className="mt-3 text-muted-foreground">
             You need to log in to see your borrowed books.
           </p>
 
           <Link
             href="/log-in"
-            className="mt-6 inline-block rounded-lg bg-[#4F46E5] px-6 py-3 font-medium text-[#F8FAFC] hover:bg-[#4338CA]"
+            className="mt-6 inline-block rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground hover:bg-primary-hover"
           >
             Login
           </Link>
@@ -209,14 +209,14 @@ export default function MyBorrowsPage() {
   }
 
   return (
-    <main className="min-h-[65vh] bg-[#0F172A] text-[#F8FAFC]">
+    <main className="min-h-[65vh] bg-background text-foreground">
       {/* Page heading */}
-      <section className="border-b border-[#334155] bg-[#1E293B] px-4 py-12 text-center">
+      <section className="border-b border-border bg-card px-4 py-12 text-center">
         <h1 className="font-serif text-4xl font-bold sm:text-5xl">
           My Borrows
         </h1>
 
-        <p className="mt-3 text-[#94A3B8]">
+        <p className="mt-3 text-muted-foreground">
           Books you are reading right now.
         </p>
       </section>
@@ -224,24 +224,24 @@ export default function MyBorrowsPage() {
       {/* Borrowed books */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {error && (
-          <div className="mb-6 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 p-4 text-sm text-[#EF4444]">
+          <div className="mb-6 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
             {error}
           </div>
         )}
 
         {borrows.length === 0 ? (
-          <div className="rounded-xl border border-[#334155] bg-[#1E293B] px-5 py-16 text-center">
+          <div className="rounded-xl border border-border bg-card px-5 py-16 text-center">
             <h2 className="font-serif text-2xl font-bold">
               No borrowed books yet
             </h2>
 
-            <p className="mt-3 text-[#94A3B8]">
+            <p className="mt-3 text-muted-foreground">
               Browse our collection and borrow a book you like.
             </p>
 
             <Link
               href="/all-books"
-              className="mt-6 inline-block rounded-lg bg-[#4F46E5] px-6 py-3 font-medium text-[#F8FAFC] transition hover:bg-[#4338CA]"
+              className="mt-6 inline-block rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition hover:bg-primary-hover"
             >
               Browse Books
             </Link>
@@ -253,16 +253,16 @@ export default function MyBorrowsPage() {
                 Your Borrowed Books
               </h2>
 
-              <span className="rounded-full border border-[#334155] bg-[#1E293B] px-4 py-2 text-sm text-[#818CF8]">
+              <span className="rounded-full border border-border bg-card px-4 py-2 text-sm text-accent">
                 {borrows.length} {borrows.length === 1 ? "Book" : "Books"}
               </span>
             </div>
 
             {/* Desktop table */}
-            <div className="hidden overflow-hidden rounded-xl border border-[#334155] bg-[#1E293B] md:block">
+            <div className="hidden overflow-hidden rounded-xl border border-border bg-card md:block">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#334155] text-[#94A3B8]">
+                  <tr className="border-b border-border text-muted-foreground">
                     <th className="px-5 py-5 font-medium">Image</th>
                     <th className="px-5 py-5 font-medium">Title</th>
                     <th className="px-5 py-5 font-medium">Borrow Date</th>
@@ -277,7 +277,7 @@ export default function MyBorrowsPage() {
                   {borrows.map((book) => (
                     <tr
                       key={book._id}
-                      className="border-b border-[#334155] last:border-b-0 hover:bg-[#334155]"
+                      className="border-b border-border last:border-b-0 hover:bg-surface"
                     >
                       <td className="px-5 py-4">
                         {book.image ? (
@@ -287,7 +287,7 @@ export default function MyBorrowsPage() {
                             className="h-20 w-14 rounded-md object-cover"
                           />
                         ) : (
-                          <div className="flex h-20 w-14 items-center justify-center rounded-md bg-[#334155] text-xs text-[#94A3B8]">
+                          <div className="flex h-20 w-14 items-center justify-center rounded-md bg-surface text-xs text-muted-foreground">
                             No image
                           </div>
                         )}
@@ -296,17 +296,17 @@ export default function MyBorrowsPage() {
                       <td className="px-5 py-4 font-medium">
                         <p>{book.title}</p>
                         {book.author && (
-                          <p className="mt-1 text-sm text-[#94A3B8]">
+                          <p className="mt-1 text-sm text-muted-foreground">
                             {book.author}
                           </p>
                         )}
                       </td>
 
-                      <td className="px-5 py-4 text-[#94A3B8]">
+                      <td className="px-5 py-4 text-muted-foreground">
                         {formatDate(book.borrowedAt)}
                       </td>
 
-                      <td className="px-5 py-4 text-[#94A3B8]">
+                      <td className="px-5 py-4 text-muted-foreground">
                         {formatDate(book.dueDate)}
                       </td>
 
@@ -314,7 +314,7 @@ export default function MyBorrowsPage() {
                         <button
                           onClick={() => handleReturnBook(book._id)}
                           disabled={returningId === book._id}
-                          className="rounded-lg border border-[#334155] bg-[#1E293B] px-4 py-2 text-sm transition hover:border-[#818CF8] hover:text-[#818CF8] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="rounded-lg border border-border bg-card px-4 py-2 text-sm transition hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {returningId === book._id
                             ? "Returning..."
@@ -332,7 +332,7 @@ export default function MyBorrowsPage() {
               {borrows.map((book) => (
                 <article
                   key={book._id}
-                  className="flex gap-4 rounded-xl border border-[#334155] bg-[#1E293B] p-4"
+                  className="flex gap-4 rounded-xl border border-border bg-card p-4"
                 >
                   {book.image ? (
                     <img
@@ -341,7 +341,7 @@ export default function MyBorrowsPage() {
                       className="h-32 w-24 shrink-0 rounded-lg object-cover"
                     />
                   ) : (
-                    <div className="flex h-32 w-24 shrink-0 items-center justify-center rounded-lg bg-[#334155] text-xs text-[#94A3B8]">
+                    <div className="flex h-32 w-24 shrink-0 items-center justify-center rounded-lg bg-surface text-xs text-muted-foreground">
                       No image
                     </div>
                   )}
@@ -352,23 +352,23 @@ export default function MyBorrowsPage() {
                     </h3>
 
                     {book.author && (
-                      <p className="mt-1 text-sm text-[#94A3B8]">
+                      <p className="mt-1 text-sm text-muted-foreground">
                         {book.author}
                       </p>
                     )}
 
-                    <p className="mt-3 text-sm text-[#94A3B8]">
+                    <p className="mt-3 text-sm text-muted-foreground">
                       Borrowed: {formatDate(book.borrowedAt)}
                     </p>
 
-                    <p className="mt-1 text-sm text-[#94A3B8]">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       Return: {formatDate(book.dueDate)}
                     </p>
 
                     <button
                       onClick={() => handleReturnBook(book._id)}
                       disabled={returningId === book._id}
-                      className="mt-4 rounded-lg border border-[#334155] bg-[#1E293B] px-4 py-2 text-sm hover:border-[#818CF8] hover:text-[#818CF8] disabled:opacity-50"
+                      className="mt-4 rounded-lg border border-border bg-card px-4 py-2 text-sm hover:border-accent hover:text-accent disabled:opacity-50"
                     >
                       {returningId === book._id
                         ? "Returning..."

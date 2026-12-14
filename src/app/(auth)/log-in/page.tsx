@@ -78,8 +78,8 @@
 //   };
 
 //   return (
-//     <main className="flex min-h-[calc(100vh-88px)] items-center justify-center bg-[#0F172A] px-4 py-8 text-[#F8FAFC]">
-//       <div className="w-full max-w-[384px] rounded-xl border border-[#334155] bg-[#1E293B] px-6 py-7 sm:px-8 sm:py-8">
+//     <main className="flex min-h-[calc(100vh-88px)] items-center justify-center bg-background px-4 py-8 text-foreground">
+//       <div className="w-full max-w-[384px] rounded-xl border border-border bg-card px-6 py-7 sm:px-8 sm:py-8">
 
 //         <h1 className="mb-6 text-center font-serif text-4xl font-bold">
 //           Login
@@ -100,7 +100,7 @@
 //               placeholder="Enter your registered email"
 //               autoComplete="email"
 //               required
-//               className="h-10 w-full rounded-lg border border-[#334155] bg-[#1E293B] px-3 text-sm outline-none transition focus:border-[#818CF8]"
+//               className="h-10 w-full rounded-lg border border-border bg-card px-3 text-sm outline-none transition focus:border-ring"
 //             />
 //           </div>
 
@@ -117,53 +117,53 @@
 //               placeholder="Enter your password"
 //               autoComplete="current-password"
 //               required
-//               className="h-10 w-full rounded-lg border border-[#334155] bg-[#1E293B] px-3 text-sm outline-none transition focus:border-[#818CF8]"
+//               className="h-10 w-full rounded-lg border border-border bg-card px-3 text-sm outline-none transition focus:border-ring"
 //             />
 //           </div>
 
 //           <div>
 //             <Link
 //               href="/forgot-password"
-//               className="text-sm font-medium text-[#818CF8] hover:text-[#F8FAFC]"
+//               className="text-sm font-medium text-accent hover:text-foreground"
 //             >
 //               Forgot Password?
 //             </Link>
 //           </div>
 
 //           {error && (
-//             <p className="text-sm text-[#EF4444]">{error}</p>
+//             <p className="text-sm text-destructive">{error}</p>
 //           )}
 
 //           <button
 //             type="submit"
 //             disabled={isSubmitting || isGoogleLoading}
-//             className="h-10 w-full rounded-lg bg-[#4F46E5] text-sm font-semibold text-[#F8FAFC] transition hover:bg-[#4338CA] disabled:opacity-60"
+//             className="h-10 w-full rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover disabled:opacity-60"
 //           >
 //             {isSubmitting ? "Logging in..." : "Login"}
 //           </button>
 //         </form>
 
 //         <div className="my-5 flex items-center gap-3">
-//           <div className="h-px flex-1 bg-[#334155]" />
-//           <span className="text-sm text-[#94A3B8]">OR</span>
-//           <div className="h-px flex-1 bg-[#334155]" />
+//           <div className="h-px flex-1 bg-surface" />
+//           <span className="text-sm text-muted-foreground">OR</span>
+//           <div className="h-px flex-1 bg-surface" />
 //         </div>
 
 //         <button
 //           type="button"
 //           onClick={handleGoogleLogin}
 //           disabled={isSubmitting || isGoogleLoading}
-//           className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#334155] bg-[#1E293B] text-sm font-medium transition hover:border-[#818CF8] disabled:opacity-60"
+//           className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-border bg-card text-sm font-medium transition hover:border-accent disabled:opacity-60"
 //         >
 //           <GoogleIcon />
 //           {isGoogleLoading ? "Connecting..." : "Continue with Google"}
 //         </button>
 
-//         <p className="mt-6 text-center text-sm text-[#94A3B8]">
+//         <p className="mt-6 text-center text-sm text-muted-foreground">
 //           New here?{" "}
 //           <Link
 //             href="/register"
-//             className="font-medium text-[#818CF8] hover:text-[#F8FAFC]"
+//             className="font-medium text-accent hover:text-foreground"
 //           >
 //             Register
 //           </Link>
@@ -300,8 +300,8 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-[calc(100vh-88px)] items-center justify-center bg-[#0F172A] px-4 py-8 text-[#F8FAFC]">
-      <div className="w-full max-w-[384px] rounded-xl border border-[#334155] bg-[#1E293B] px-6 py-7 sm:px-8 sm:py-8">
+    <main className="flex min-h-[calc(100vh-88px)] items-center justify-center bg-background px-4 py-8 text-foreground">
+      <div className="w-full max-w-[384px] rounded-xl border border-border bg-card px-6 py-7 sm:px-8 sm:py-8">
 
         <h1 className="mb-6 text-center font-serif text-4xl font-bold">
           Login
@@ -326,7 +326,7 @@ export default function LoginPage() {
               placeholder="Enter your registered email"
               autoComplete="email"
               required
-              className="h-10 w-full rounded-lg border border-[#334155] bg-[#1E293B] px-3 text-sm outline-none transition focus:border-[#818CF8]"
+              className="h-10 w-full rounded-lg border border-border bg-card px-3 text-sm outline-none transition focus:border-ring"
             />
           </div>
 
@@ -347,7 +347,7 @@ export default function LoginPage() {
               placeholder="Enter your password"
               autoComplete="current-password"
               required
-              className="h-10 w-full rounded-lg border border-[#334155] bg-[#1E293B] px-3 text-sm outline-none transition focus:border-[#818CF8]"
+              className="h-10 w-full rounded-lg border border-border bg-card px-3 text-sm outline-none transition focus:border-ring"
             />
           </div>
 
@@ -355,7 +355,7 @@ export default function LoginPage() {
           <div className="text-right">
             <Link
               href="/forgot-password"
-              className="text-sm font-medium text-[#818CF8] hover:text-[#F8FAFC]"
+              className="text-sm font-medium text-accent hover:text-foreground"
             >
               Forgot Password?
             </Link>
@@ -363,7 +363,7 @@ export default function LoginPage() {
 
           {/* Error Message */}
           {error && (
-            <p className="rounded-lg border border-[#EF4444]/20 bg-[#EF4444]/10 px-3 py-2 text-sm text-[#EF4444]">
+            <p className="rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm text-destructive">
               {error}
             </p>
           )}
@@ -372,7 +372,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isSubmitting || isGoogleLoading}
-            className="h-10 w-full rounded-lg bg-[#4F46E5] text-sm font-semibold text-[#F8FAFC] transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:opacity-60"
+            className="h-10 w-full rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Logging in..." : "Login"}
           </button>
@@ -380,9 +380,9 @@ export default function LoginPage() {
 
         {/* Divider */}
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-[#334155]" />
-          <span className="text-sm text-[#94A3B8]">OR</span>
-          <div className="h-px flex-1 bg-[#334155]" />
+          <div className="h-px flex-1 bg-surface" />
+          <span className="text-sm text-muted-foreground">OR</span>
+          <div className="h-px flex-1 bg-surface" />
         </div>
 
         {/* Google Login */}
@@ -390,18 +390,18 @@ export default function LoginPage() {
           type="button"
           onClick={handleGoogleLogin}
           disabled={isSubmitting || isGoogleLoading}
-          className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#334155] bg-[#1E293B] text-sm font-medium transition hover:border-[#818CF8] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-border bg-card text-sm font-medium transition hover:border-accent disabled:cursor-not-allowed disabled:opacity-60"
         >
           <GoogleIcon />
           {isGoogleLoading ? "Connecting..." : "Continue with Google"}
         </button>
 
         {/* Register Link */}
-        <p className="mt-6 text-center text-sm text-[#94A3B8]">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           New here?{" "}
           <Link
             href="/register"
-            className="font-medium text-[#818CF8] hover:text-[#F8FAFC]"
+            className="font-medium text-accent hover:text-foreground"
           >
             Register
           </Link>

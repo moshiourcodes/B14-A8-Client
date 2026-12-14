@@ -62,15 +62,15 @@ const AddBookPage = () => {
   if (isPending) return null;
 
   return (
-    <main className="min-h-screen bg-[#0F172A] text-[#F8FAFC]">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Page Header */}
-      <section className="h-[166px] border-b border-[#334155] bg-[#1E293B]">
+      <section className="h-[166px] border-b border-border bg-card">
         <div className="flex h-full flex-col items-center justify-center px-4">
           <h1 className="font-serif text-[36px] font-bold leading-tight">
             Add a Book
           </h1>
 
-          <p className="mt-2 text-center text-[16px] text-[#94A3B8]">
+          <p className="mt-2 text-center text-[16px] text-muted-foreground">
             Put a book from your shelf into the library.
           </p>
         </div>
@@ -96,7 +96,7 @@ const AddBookPage = () => {
                   type="text"
                   placeholder="Enter book title"
                   required
-                  className="h-10 w-full rounded-[9px] border border-[#334155] bg-[#1E293B] px-3 text-[14px] text-[#F8FAFC] outline-none transition focus:border-[#818CF8]"
+                  className="h-10 w-full rounded-[9px] border border-border bg-card px-3 text-[14px] text-foreground outline-none transition focus:border-ring"
                 />
               </div>
 
@@ -115,7 +115,7 @@ const AddBookPage = () => {
                   type="text"
                   placeholder="Enter author name"
                   required
-                  className="h-10 w-full rounded-[9px] border border-[#334155] bg-[#1E293B] px-3 text-[14px] text-[#F8FAFC] outline-none transition focus:border-[#818CF8]"
+                  className="h-10 w-full rounded-[9px] border border-border bg-card px-3 text-[14px] text-foreground outline-none transition focus:border-ring"
                 />
               </div>
 
@@ -132,7 +132,7 @@ const AddBookPage = () => {
                   id="category"
                   name="category"
                   defaultValue="Fiction"
-                  className="h-10 w-full rounded-[9px] border border-[#334155] bg-[#1E293B] px-3 text-[14px] text-[#F8FAFC] outline-none focus:border-[#818CF8]"
+                  className="h-10 w-full rounded-[9px] border border-border bg-card px-3 text-[14px] text-foreground outline-none focus:border-ring"
                 >
                   <option value="Fiction">Fiction</option>
                   <option value="History">History</option>
@@ -159,7 +159,7 @@ const AddBookPage = () => {
                   step="1"
                   defaultValue="1"
                   required
-                  className="h-10 w-full rounded-[9px] border border-[#334155] bg-[#1E293B] px-3 text-[14px] text-[#F8FAFC] outline-none focus:border-[#818CF8]"
+                  className="h-10 w-full rounded-[9px] border border-border bg-card px-3 text-[14px] text-foreground outline-none focus:border-ring"
                 />
               </div>
             </div>
@@ -181,13 +181,13 @@ const AddBookPage = () => {
                 onChange={(event) => setImageUrl(event.target.value)}
                 placeholder="https://example.com/book-image.jpg"
                 required
-                className="h-10 w-full rounded-[9px] border border-[#334155] bg-[#1E293B] px-3 text-[14px] text-[#F8FAFC] outline-none transition focus:border-[#818CF8]"
+                className="h-10 w-full rounded-[9px] border border-border bg-card px-3 text-[14px] text-foreground outline-none transition focus:border-ring"
               />
 
               {/* Image Preview */}
               {/^https?:\/\/.+/i.test(imageUrl.trim()) && (
                 <div className="mt-3">
-                  <p className="mb-2 text-[13px] text-[#94A3B8]">
+                  <p className="mb-2 text-[13px] text-muted-foreground">
                     Image Preview
                   </p>
 
@@ -197,7 +197,7 @@ const AddBookPage = () => {
                     height={250}
                     unoptimized
                     alt="Book preview"
-                    className="h-[180px] w-[130px] rounded-lg border border-[#334155] object-cover"
+                    className="h-[180px] w-[130px] rounded-lg border border-border object-cover"
                   />
                 </div>
               )}
@@ -217,7 +217,7 @@ const AddBookPage = () => {
                 name="description"
                 placeholder="Write a short description..."
                 rows={4}
-                className="w-full resize-y rounded-[9px] border border-[#334155] bg-[#1E293B] px-3 py-2 text-[14px] text-[#F8FAFC] outline-none focus:border-[#818CF8]"
+                className="w-full resize-y rounded-[9px] border border-border bg-card px-3 py-2 text-[14px] text-foreground outline-none focus:border-ring"
               />
             </div>
 
@@ -238,7 +238,7 @@ const AddBookPage = () => {
                   type="text"
                   placeholder="Enter your name"
                   defaultValue="Moshiour Rahman"
-                  className="h-10 w-full rounded-[9px] border border-[#334155] bg-[#1E293B] px-3 text-[14px] text-[#F8FAFC] outline-none focus:border-[#818CF8]"
+                  className="h-10 w-full rounded-[9px] border border-border bg-card px-3 text-[14px] text-foreground outline-none focus:border-ring"
                 />
               </div>
 
@@ -257,7 +257,7 @@ const AddBookPage = () => {
                   type="email"
                   placeholder="Enter your email"
                   defaultValue="rmoshiour32@gmail.com"
-                  className="h-10 w-full rounded-[9px] border border-[#334155] bg-[#1E293B] px-3 text-[14px] text-[#F8FAFC] outline-none focus:border-[#818CF8]"
+                  className="h-10 w-full rounded-[9px] border border-border bg-card px-3 text-[14px] text-foreground outline-none focus:border-ring"
                 />
               </div>
             </div>
@@ -266,7 +266,7 @@ const AddBookPage = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-6 h-11 w-full rounded-lg bg-[#4F46E5] text-[14px] font-semibold text-[#F8FAFC] transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-6 h-11 w-full rounded-lg bg-primary text-[14px] font-semibold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? "Adding Book..." : "Add Book"}
             </button>

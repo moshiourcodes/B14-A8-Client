@@ -27,15 +27,15 @@
 
 // export default function TopCategories() {
 //   return (
-//     <section className="w-full bg-[#0F172A] py-12 sm:py-16 lg:py-20">
+//     <section className="w-full bg-background py-12 sm:py-16 lg:py-20">
 //       <div className="mx-auto max-w-280 px-5 sm:px-8 lg:px-10">
 //         {/* Section Heading */}
 //         <div className="mb-7 text-center sm:mb-10">
-//           <h2 className="font-serif text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+//           <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
 //             Top Categories
 //           </h2>
 
-//           <p className="mt-1.5 text-xs text-[#94A3B8] sm:text-sm">
+//           <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
 //             Pick a shelf and start reading.
 //           </p>
 //         </div>
@@ -49,22 +49,22 @@
 //               <button
 //                 key={category.title}
 //                 type="button"
-//                 className="group flex min-h-23.5 flex-col items-center justify-center rounded-md border border-[#334155] bg-[#1E293B] px-4 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#818CF8] hover:bg-[#334155]"
+//                 className="group flex min-h-23.5 flex-col items-center justify-center rounded-md border border-border bg-card px-4 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-surface"
 //               >
 //                 {/* Icon */}
 //                 <Icon
 //                   size={22}
 //                   strokeWidth={1.8}
-//                   className="mb-2 text-[#818CF8] transition-transform duration-300 group-hover:scale-110"
+//                   className="mb-2 text-accent transition-transform duration-300 group-hover:scale-110"
 //                 />
 
 //                 {/* Category Name */}
-//                 <h3 className="font-serif text-sm font-bold text-[#F8FAFC] sm:text-base">
+//                 <h3 className="font-serif text-sm font-bold text-foreground sm:text-base">
 //                   {category.title}
 //                 </h3>
 
 //                 {/* Description */}
-//                 <p className="mt-1 text-[10px] text-[#94A3B8] sm:text-xs">
+//                 <p className="mt-1 text-[10px] text-muted-foreground sm:text-xs">
 //                   {category.description}
 //                 </p>
 //               </button>
@@ -131,16 +131,16 @@ export default function TopCategories() {
   };
 
   return (
-    <section className="w-full bg-[#0F172A] py-12 sm:py-16 lg:py-20">
+    <section className="w-full bg-background py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-280 px-5 sm:px-8 lg:px-10">
 
         {/* Section Heading */}
         <div className="mb-7 text-center sm:mb-10">
-          <h2 className="font-serif text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+          <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
             Top Categories
           </h2>
 
-          <p className="mt-1.5 text-xs text-[#94A3B8] sm:text-sm">
+          <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
             Pick a shelf and start reading.
           </p>
         </div>
@@ -155,19 +155,19 @@ export default function TopCategories() {
                 key={category.title}
                 type="button"
                 onClick={() => handleCategoryClick(category.title)}
-                className="group flex min-h-23.5 flex-col items-center justify-center rounded-md border border-[#334155] bg-[#1E293B] px-4 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#818CF8] hover:bg-[#334155]"
+                className="group flex min-h-23.5 flex-col items-center justify-center rounded-md border border-border bg-card px-4 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-surface"
               >
                 <Icon
                   size={22}
                   strokeWidth={1.8}
-                  className="mb-2 text-[#818CF8] transition-transform duration-300 group-hover:scale-110"
+                  className="mb-2 text-accent transition-transform duration-300 group-hover:scale-110"
                 />
 
-                <h3 className="font-serif text-sm font-bold text-[#F8FAFC] sm:text-base">
+                <h3 className="font-serif text-sm font-bold text-foreground sm:text-base">
                   {category.title}
                 </h3>
 
-                <p className="mt-1 text-[10px] text-[#94A3B8] sm:text-xs">
+                <p className="mt-1 text-[10px] text-muted-foreground sm:text-xs">
                   {category.description}
                 </p>
               </button>

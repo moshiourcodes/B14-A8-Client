@@ -176,8 +176,8 @@
 //   // Loading
 //   if (loading) {
 //     return (
-//       <main className="flex min-h-screen items-center justify-center bg-[#0F172A]">
-//         <p className="text-[#818CF8]">Loading book details...</p>
+//       <main className="flex min-h-screen items-center justify-center bg-background">
+//         <p className="text-accent">Loading book details...</p>
 //       </main>
 //     );
 //   }
@@ -185,14 +185,14 @@
 //   // Book not found
 //   if (error && !book) {
 //     return (
-//       <main className="flex min-h-screen flex-col items-center justify-center bg-[#0F172A] px-4 text-center text-[#F8FAFC]">
+//       <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center text-foreground">
 //         <h1 className="font-serif text-3xl font-bold">Book Not Found</h1>
 
-//         <p className="mt-3 text-[#94A3B8]">{error}</p>
+//         <p className="mt-3 text-muted-foreground">{error}</p>
 
 //         <Link
 //           href="/all-books"
-//           className="mt-5 rounded-lg bg-[#4F46E5] px-5 py-3 text-sm font-medium text-[#F8FAFC]"
+//           className="mt-5 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
 //         >
 //           Back to All Books
 //         </Link>
@@ -205,12 +205,12 @@
 //   const available = Number(book.copies) > 0;
 
 //   return (
-//     <main className="min-h-screen bg-[#0F172A] px-4 py-10 text-[#F8FAFC] sm:px-6 lg:px-10">
+//     <main className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-6 lg:px-10">
 //       <div className="mx-auto max-w-[1410px]">
 //         <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-10 lg:gap-12">
 
 //           {/* Book Image */}
-//           <div className="mx-auto aspect-[3/4] w-full max-w-[550px] overflow-hidden rounded-md border border-[#334155] bg-[#1E293B] md:mx-0">
+//           <div className="mx-auto aspect-[3/4] w-full max-w-[550px] overflow-hidden rounded-md border border-border bg-card md:mx-0">
 //             {book.image ? (
 //               <img
 //                 src={book.image}
@@ -218,7 +218,7 @@
 //                 className="h-full w-full object-cover"
 //               />
 //             ) : (
-//               <div className="flex h-full items-center justify-center text-[#94A3B8]">
+//               <div className="flex h-full items-center justify-center text-muted-foreground">
 //                 No Image Available
 //               </div>
 //             )}
@@ -226,7 +226,7 @@
 
 //           {/* Book Details */}
 //           <div className="pt-1">
-//             <span className="inline-block rounded-full bg-[#334155] px-3 py-1 text-xs text-[#F8FAFC]">
+//             <span className="inline-block rounded-full bg-surface px-3 py-1 text-xs text-foreground">
 //               {book.category}
 //             </span>
 
@@ -234,28 +234,28 @@
 //               {book.title}
 //             </h1>
 
-//             <p className="mt-4 text-base text-[#94A3B8] sm:text-lg">
+//             <p className="mt-4 text-base text-muted-foreground sm:text-lg">
 //               by {book.author}
 //             </p>
 
-//             <p className="mt-5 text-sm leading-7 text-[#94A3B8] sm:text-base">
+//             <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
 //               {book.description || "No description available."}
 //             </p>
 
 //             {/* Added By and Copies */}
-//             <div className="mt-6 grid grid-cols-1 gap-5 rounded-lg border border-[#334155] bg-[#1E293B] p-5 sm:grid-cols-2">
+//             <div className="mt-6 grid grid-cols-1 gap-5 rounded-lg border border-border bg-card p-5 sm:grid-cols-2">
 //               <div>
-//                 <p className="text-sm text-[#94A3B8]">Added by</p>
+//                 <p className="text-sm text-muted-foreground">Added by</p>
 //                 <p className="mt-1 text-sm font-medium">
 //                   {book.username || "Unknown"}
 //                 </p>
-//                 <p className="mt-1 break-all text-sm text-[#94A3B8]">
+//                 <p className="mt-1 break-all text-sm text-muted-foreground">
 //                   {book.email || "No email available"}
 //                 </p>
 //               </div>
 
 //               <div>
-//                 <p className="text-sm text-[#94A3B8]">Copies left</p>
+//                 <p className="text-sm text-muted-foreground">Copies left</p>
 //                 <p className="mt-1 text-sm font-medium">
 //                   {book.copies ?? 0}
 //                 </p>
@@ -264,14 +264,14 @@
 
 //             {/* Success Message */}
 //             {message && (
-//               <div className="mt-5 rounded-lg border border-[#22C55E]/30 bg-[#1E293B] p-4 text-sm text-[#22C55E]">
+//               <div className="mt-5 rounded-lg border border-success/30 bg-card p-4 text-sm text-success">
 //                 {message}
 //               </div>
 //             )}
 
 //             {/* Error Message */}
 //             {error && (
-//               <div className="mt-5 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 p-4 text-sm text-[#EF4444]">
+//               <div className="mt-5 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
 //                 {error}
 //               </div>
 //             )}
@@ -284,14 +284,14 @@
 //                     setError("");
 //                     setShowModal(true);
 //                   }}
-//                   className="rounded-lg bg-[#4F46E5] px-4 py-2 text-sm font-medium text-[#F8FAFC] transition hover:bg-[#4338CA]"
+//                   className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover"
 //                 >
 //                   Borrow This Book
 //                 </button>
 //               ) : (
 //                 <button
 //                   disabled
-//                   className="cursor-not-allowed rounded-lg bg-[#64748B] px-4 py-2 text-sm font-medium text-[#F8FAFC]"
+//                   className="cursor-not-allowed rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-foreground"
 //                 >
 //                   Not Available
 //                 </button>
@@ -299,7 +299,7 @@
 
 //               <Link
 //                 href="/all-books"
-//                 className="text-sm font-medium text-[#818CF8] hover:text-[#F8FAFC]"
+//                 className="text-sm font-medium text-accent hover:text-foreground"
 //               >
 //                 Back to all books
 //               </Link>
@@ -311,7 +311,7 @@
 //       {/* Borrow Modal */}
 //       {showModal && (
 //         <div
-//           className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/70 px-4 py-6 backdrop-blur-sm"
+//           className="fixed inset-0 z-50 flex items-center justify-center bg-overlay px-4 py-6 backdrop-blur-sm"
 //           onMouseDown={(e) => {
 //             if (e.target === e.currentTarget && !borrowing) {
 //               setShowModal(false);
@@ -319,7 +319,7 @@
 //             }
 //           }}
 //         >
-//           <div className="w-full max-w-[510px] overflow-hidden rounded-2xl border border-[#334155] bg-[#1E293B] shadow-2xl">
+//           <div className="w-full max-w-[510px] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
 
 //             {/* Modal Header */}
 //             <div className="flex items-center justify-between px-5 pt-5">
@@ -334,14 +334,14 @@
 //                   setShowModal(false);
 //                   setError("");
 //                 }}
-//                 className="text-2xl text-[#94A3B8] transition hover:text-[#F8FAFC] disabled:opacity-50"
+//                 className="text-2xl text-muted-foreground transition hover:text-foreground disabled:opacity-50"
 //                 aria-label="Close modal"
 //               >
 //                 ×
 //               </button>
 //             </div>
 
-//             <p className="px-5 pt-2 text-sm text-[#94A3B8]">
+//             <p className="px-5 pt-2 text-sm text-muted-foreground">
 //               You can keep this book for 7 days.
 //             </p>
 
@@ -364,7 +364,7 @@
 //                     value={username}
 //                     onChange={(e) => setUsername(e.target.value)}
 //                     placeholder="Enter your name"
-//                     className="w-full rounded-xl border border-[#334155] bg-[#1E293B] px-4 py-3 text-sm text-[#F8FAFC] outline-none transition placeholder:text-[#94A3B8] focus:border-[#818CF8] focus:ring-2 focus:ring-[#818CF8]/40"
+//                     className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/40"
 //                   />
 //                 </div>
 
@@ -383,21 +383,21 @@
 //                     value={email}
 //                     onChange={(e) => setEmail(e.target.value)}
 //                     placeholder="Enter your email"
-//                     className="w-full rounded-xl border border-[#334155] bg-[#1E293B] px-4 py-3 text-sm text-[#F8FAFC] outline-none transition placeholder:text-[#94A3B8] focus:border-[#818CF8] focus:ring-2 focus:ring-[#818CF8]/40"
+//                     className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/40"
 //                   />
 //                 </div>
 
 //                 {error && (
-//                   <p className="text-sm text-[#EF4444]">{error}</p>
+//                   <p className="text-sm text-destructive">{error}</p>
 //                 )}
 //               </div>
 
 //               {/* Modal Footer */}
-//               <div className="flex justify-end border-t border-[#334155] p-4">
+//               <div className="flex justify-end border-t border-border p-4">
 //                 <button
 //                   type="submit"
 //                   disabled={borrowing || !available}
-//                   className="rounded-xl bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-[#F8FAFC] transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:opacity-50"
+//                   className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
 //                 >
 //                   {borrowing ? "Processing..." : "Confirm Borrow"}
 //                 </button>
@@ -654,8 +654,8 @@ export default function BookDetailsPage() {
   // Wait for authentication check
   if (sessionLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#0F172A]">
-        <p className="text-[#818CF8]">
+      <main className="flex min-h-screen items-center justify-center bg-background">
+        <p className="text-accent">
           Checking your login...
         </p>
       </main>
@@ -665,8 +665,8 @@ export default function BookDetailsPage() {
   // Redirecting unauthenticated visitors
   if (!session?.user) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#0F172A]">
-        <p className="text-[#818CF8]">
+      <main className="flex min-h-screen items-center justify-center bg-background">
+        <p className="text-accent">
           Redirecting to login...
         </p>
       </main>
@@ -676,8 +676,8 @@ export default function BookDetailsPage() {
   // Loading book
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#0F172A]">
-        <p className="text-[#818CF8]">
+      <main className="flex min-h-screen items-center justify-center bg-background">
+        <p className="text-accent">
           Loading book details...
         </p>
       </main>
@@ -687,16 +687,16 @@ export default function BookDetailsPage() {
   // Book not found
   if (error && !book) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-[#0F172A] px-4 text-center text-[#F8FAFC]">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center text-foreground">
         <h1 className="font-serif text-3xl font-bold">
           Book Not Found
         </h1>
 
-        <p className="mt-3 text-[#94A3B8]">{error}</p>
+        <p className="mt-3 text-muted-foreground">{error}</p>
 
         <Link
           href="/all-books"
-          className="mt-5 rounded-lg bg-[#4F46E5] px-5 py-3 text-sm font-medium text-[#F8FAFC]"
+          className="mt-5 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
         >
           Back to All Books
         </Link>
@@ -709,12 +709,12 @@ export default function BookDetailsPage() {
   const available = Number(book.copies) > 0;
 
   return (
-    <main className="min-h-screen bg-[#0F172A] px-4 py-10 text-[#F8FAFC] sm:px-6 lg:px-10">
+    <main className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1410px]">
         <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-10 lg:gap-12">
 
           {/* Book Image */}
-          <div className="mx-auto aspect-[3/4] w-full max-w-[550px] overflow-hidden rounded-md border border-[#334155] bg-[#1E293B] md:mx-0">
+          <div className="mx-auto aspect-[3/4] w-full max-w-[550px] overflow-hidden rounded-md border border-border bg-card md:mx-0">
             {book.image ? (
               <img
                 src={book.image}
@@ -722,7 +722,7 @@ export default function BookDetailsPage() {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full items-center justify-center text-[#94A3B8]">
+              <div className="flex h-full items-center justify-center text-muted-foreground">
                 No Image Available
               </div>
             )}
@@ -730,7 +730,7 @@ export default function BookDetailsPage() {
 
           {/* Book Details */}
           <div className="pt-1">
-            <span className="inline-block rounded-full bg-[#334155] px-3 py-1 text-xs text-[#F8FAFC]">
+            <span className="inline-block rounded-full bg-surface px-3 py-1 text-xs text-foreground">
               {book.category}
             </span>
 
@@ -738,18 +738,18 @@ export default function BookDetailsPage() {
               {book.title}
             </h1>
 
-            <p className="mt-4 text-base text-[#94A3B8] sm:text-lg">
+            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
               by {book.author}
             </p>
 
-            <p className="mt-5 text-sm leading-7 text-[#94A3B8] sm:text-base">
+            <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
               {book.description || "No description available."}
             </p>
 
             {/* Added By and Copies */}
-            <div className="mt-6 grid grid-cols-1 gap-5 rounded-lg border border-[#334155] bg-[#1E293B] p-5 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-5 rounded-lg border border-border bg-card p-5 sm:grid-cols-2">
               <div>
-                <p className="text-sm text-[#94A3B8]">
+                <p className="text-sm text-muted-foreground">
                   Added by
                 </p>
 
@@ -757,13 +757,13 @@ export default function BookDetailsPage() {
                   {book.username || "Unknown"}
                 </p>
 
-                <p className="mt-1 break-all text-sm text-[#94A3B8]">
+                <p className="mt-1 break-all text-sm text-muted-foreground">
                   {book.email || "No email available"}
                 </p>
               </div>
 
               <div>
-                <p className="text-sm text-[#94A3B8]">
+                <p className="text-sm text-muted-foreground">
                   Copies left
                 </p>
 
@@ -775,14 +775,14 @@ export default function BookDetailsPage() {
 
             {/* Success Message */}
             {message && (
-              <div className="mt-5 rounded-lg border border-[#22C55E]/30 bg-[#1E293B] p-4 text-sm text-[#22C55E]">
+              <div className="mt-5 rounded-lg border border-success/30 bg-card p-4 text-sm text-success">
                 {message}
               </div>
             )}
 
             {/* Error Message */}
             {error && (
-              <div className="mt-5 rounded-lg border border-[#EF4444]/30 bg-[#EF4444]/10 p-4 text-sm text-[#EF4444]">
+              <div className="mt-5 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
                 {error}
               </div>
             )}
@@ -795,14 +795,14 @@ export default function BookDetailsPage() {
                     setError("");
                     setShowModal(true);
                   }}
-                  className="rounded-lg bg-[#4F46E5] px-4 py-2 text-sm font-medium text-[#F8FAFC] transition hover:bg-[#4338CA]"
+                  className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover"
                 >
                   Borrow This Book
                 </button>
               ) : (
                 <button
                   disabled
-                  className="cursor-not-allowed rounded-lg bg-[#64748B] px-4 py-2 text-sm font-medium text-[#F8FAFC]"
+                  className="cursor-not-allowed rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-foreground"
                 >
                   Not Available
                 </button>
@@ -810,7 +810,7 @@ export default function BookDetailsPage() {
 
               <Link
                 href="/all-books"
-                className="text-sm font-medium text-[#818CF8] hover:text-[#F8FAFC]"
+                className="text-sm font-medium text-accent hover:text-foreground"
               >
                 Back to all books
               </Link>
@@ -822,7 +822,7 @@ export default function BookDetailsPage() {
       {/* Borrow Modal */}
       {showModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/70 px-4 py-6 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay px-4 py-6 backdrop-blur-sm"
           onMouseDown={(e) => {
             if (
               e.target === e.currentTarget &&
@@ -833,7 +833,7 @@ export default function BookDetailsPage() {
             }
           }}
         >
-          <div className="w-full max-w-[510px] overflow-hidden rounded-2xl border border-[#334155] bg-[#1E293B] shadow-2xl">
+          <div className="w-full max-w-[510px] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
 
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 pt-5">
@@ -848,14 +848,14 @@ export default function BookDetailsPage() {
                   setShowModal(false);
                   setError("");
                 }}
-                className="text-2xl text-[#94A3B8] transition hover:text-[#F8FAFC] disabled:opacity-50"
+                className="text-2xl text-muted-foreground transition hover:text-foreground disabled:opacity-50"
                 aria-label="Close modal"
               >
                 ×
               </button>
             </div>
 
-            <p className="px-5 pt-2 text-sm text-[#94A3B8]">
+            <p className="px-5 pt-2 text-sm text-muted-foreground">
               You can keep this book for 7 days.
             </p>
 
@@ -875,7 +875,7 @@ export default function BookDetailsPage() {
                     type="text"
                     value={username}
                     readOnly
-                    className="w-full rounded-xl border border-[#334155] bg-[#1E293B] px-4 py-3 text-sm text-[#F8FAFC] outline-none"
+                    className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none"
                   />
                 </div>
 
@@ -892,23 +892,23 @@ export default function BookDetailsPage() {
                     type="email"
                     value={email}
                     readOnly
-                    className="w-full rounded-xl border border-[#334155] bg-[#1E293B] px-4 py-3 text-sm text-[#F8FAFC] outline-none"
+                    className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none"
                   />
                 </div>
 
                 {error && (
-                  <p className="text-sm text-[#EF4444]">
+                  <p className="text-sm text-destructive">
                     {error}
                   </p>
                 )}
               </div>
 
               {/* Modal Footer */}
-              <div className="flex justify-end border-t border-[#334155] p-4">
+              <div className="flex justify-end border-t border-border p-4">
                 <button
                   type="submit"
                   disabled={borrowing || !available}
-                  className="rounded-xl bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-[#F8FAFC] transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {borrowing
                     ? "Processing..."

@@ -14,7 +14,7 @@ export default function BookCard({
   image,
 }: BookCardProps) {
   return (
-    <div className="overflow-hidden rounded-md border border-[#334155] bg-[#1E293B]">
+    <div className="overflow-hidden rounded-md border border-border bg-card">
       <div className="relative aspect-3/4 w-full">
         <Image
           src={image}
@@ -26,15 +26,15 @@ export default function BookCard({
       </div>
 
       <div className="p-3">
-        <span className="rounded-full bg-[#334155] px-2 py-1 text-[10px] text-[#F8FAFC]">
+        <span className="rounded-full bg-surface px-2 py-1 text-[10px] text-foreground">
           {category}
         </span>
 
-        <h3 className="mt-3 truncate font-semibold text-[#F8FAFC]">{title}</h3>
+        <h3 className="mt-3 truncate font-semibold text-foreground">{title}</h3>
 
-        <p className="mt-1 truncate text-xs text-[#94A3B8]">by {author}</p>
+        <p className="mt-1 truncate text-xs text-muted-foreground">by {author}</p>
 
-        <button className="mt-3 w-full rounded-md bg-[#4F46E5] px-3 py-2 text-xs font-medium text-[#F8FAFC] transition hover:bg-[#4338CA]">
+        <button className="mt-3 w-full rounded-md bg-primary px-3 py-2 text-xs font-medium text-primary-foreground transition hover:bg-primary-hover">
           View Details
         </button>
       </div>

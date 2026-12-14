@@ -77,8 +77,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="flex min-h-[calc(100vh-88px)] items-center justify-center bg-[#0F172A] px-4 py-6 text-[#F8FAFC]">
-      <div className="w-full max-w-107.5 rounded-xl border border-[#334155] bg-[#1E293B] px-5 py-6 sm:px-7">
+    <main className="flex min-h-[calc(100vh-88px)] items-center justify-center bg-background px-4 py-6 text-foreground">
+      <div className="w-full max-w-107.5 rounded-xl border border-border bg-card px-5 py-6 sm:px-7">
         <h1 className="mb-5 text-center font-serif text-3xl font-bold">
           Create an account
         </h1>
@@ -100,7 +100,7 @@ export default function RegisterPage() {
               placeholder="Enter your name"
               autoComplete="name"
               required
-              className="h-9 w-full rounded-md border border-[#334155] bg-[#1E293B] px-3 text-sm outline-none focus:border-[#818CF8]"
+              className="h-9 w-full rounded-md border border-border bg-card px-3 text-sm outline-none focus:border-ring"
             />
           </div>
 
@@ -120,7 +120,7 @@ export default function RegisterPage() {
               placeholder="Enter your email"
               autoComplete="email"
               required
-              className="h-9 w-full rounded-md border border-[#334155] bg-[#1E293B] px-3 text-sm outline-none focus:border-[#818CF8]"
+              className="h-9 w-full rounded-md border border-border bg-card px-3 text-sm outline-none focus:border-ring"
             />
           </div>
 
@@ -138,7 +138,7 @@ export default function RegisterPage() {
               value={photoURL}
               onChange={(e) => setPhotoURL(e.target.value)}
               placeholder="https://..."
-              className="h-9 w-full rounded-md border border-[#334155] bg-[#1E293B] px-3 text-sm outline-none focus:border-[#818CF8]"
+              className="h-9 w-full rounded-md border border-border bg-card px-3 text-sm outline-none focus:border-ring"
             />
           </div>
 
@@ -159,12 +159,12 @@ export default function RegisterPage() {
               autoComplete="new-password"
               minLength={8}
               required
-              className="h-9 w-full rounded-md border border-[#334155] bg-[#1E293B] px-3 text-sm outline-none focus:border-[#818CF8]"
+              className="h-9 w-full rounded-md border border-border bg-card px-3 text-sm outline-none focus:border-ring"
             />
           </div>
 
           {error && (
-            <p className="rounded-md bg-[#EF4444]/10 px-3 py-2 text-sm text-[#EF4444]">
+            <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
               {error}
             </p>
           )}
@@ -173,7 +173,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={isSubmitting || isGoogleLoading}
-            className="h-9 w-full rounded-md bg-[#4F46E5] text-sm font-semibold text-[#F8FAFC] transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:opacity-60"
+            className="h-9 w-full rounded-md bg-primary text-sm font-semibold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "Registering..." : "Register"}
           </button>
@@ -181,9 +181,9 @@ export default function RegisterPage() {
 
         {/* Divider */}
         <div className="my-4 flex items-center gap-3">
-          <div className="h-px flex-1 bg-[#334155]" />
-          <span className="text-xs text-[#94A3B8]">OR</span>
-          <div className="h-px flex-1 bg-[#334155]" />
+          <div className="h-px flex-1 bg-surface" />
+          <span className="text-xs text-muted-foreground">OR</span>
+          <div className="h-px flex-1 bg-surface" />
         </div>
 
         {/* Google Button */}
@@ -191,18 +191,18 @@ export default function RegisterPage() {
           type="button"
           onClick={handleGoogleRegister}
           disabled={isSubmitting || isGoogleLoading}
-          className="flex h-9 w-full items-center justify-center gap-2 rounded-md border border-[#334155] bg-[#1E293B] text-sm font-medium transition hover:border-[#818CF8] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-9 w-full items-center justify-center gap-2 rounded-md border border-border bg-card text-sm font-medium transition hover:border-accent disabled:cursor-not-allowed disabled:opacity-60"
         >
           <GoogleIcon />
           {isGoogleLoading ? "Connecting..." : "Continue with Google"}
         </button>
 
         {/* Login Link */}
-        <p className="mt-5 text-center text-xs text-[#94A3B8] sm:text-sm">
+        <p className="mt-5 text-center text-xs text-muted-foreground sm:text-sm">
           Already have an account?{" "}
           <Link
             href="/log-in"
-            className="font-medium text-[#818CF8] hover:text-[#F8FAFC]"
+            className="font-medium text-accent hover:text-foreground"
           >
             Login
           </Link>

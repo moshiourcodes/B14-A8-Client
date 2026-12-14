@@ -25,14 +25,14 @@ const steps = [
 
 export default function HowBorrowingWorks() {
   return (
-    <section className="w-full bg-[#0F172A] py-12 sm:py-16 lg:py-20">
+    <section className="w-full bg-background py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-275 px-5 sm:px-8 lg:px-10">
         <div className="mb-8 text-center sm:mb-10">
-          <h2 className="font-serif text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
+          <h2 className="font-serif text-2xl font-bold text-foreground sm:text-3xl">
             How Borrowing Works
           </h2>
 
-          <p className="mt-2 text-xs text-[#94A3B8] sm:text-sm">
+          <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
             Three steps. No library card needed.
           </p>
         </div>
@@ -44,24 +44,24 @@ export default function HowBorrowingWorks() {
             return (
               <div
                 key={step.number}
-                className="rounded-sm border border-[#334155] bg-[#1E293B] px-5 py-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#818CF8]"
+                className="rounded-sm border border-border bg-card px-5 py-6 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent"
               >
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#818CF8]">
-                  <Icon size={19} strokeWidth={2} className="text-[#0F172A]" />
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-accent">
+                  <Icon size={19} strokeWidth={2} className="text-accent-foreground" />
                 </div>
 
                 {/* Step Number */}
-                <p className="mt-3 text-[10px] font-medium text-[#818CF8]">
+                <p className="mt-3 text-[10px] font-medium text-accent">
                   {step.number}
                 </p>
 
                 {/* Title */}
-                <h3 className="mt-1 font-serif text-base font-bold text-[#F8FAFC] sm:text-lg">
+                <h3 className="mt-1 font-serif text-base font-bold text-foreground sm:text-lg">
                   {step.title}
                 </h3>
 
                 {/* Description */}
-                <p className="mx-auto mt-2 max-w-65 text-xs leading-5 text-[#94A3B8]">
+                <p className="mx-auto mt-2 max-w-65 text-xs leading-5 text-muted-foreground">
                   {step.description}
                 </p>
               </div>

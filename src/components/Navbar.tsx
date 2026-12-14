@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useTheme } from "next-themes";
 import { BookOpen, Menu, X, Sun, Moon, UserRound } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
@@ -26,28 +27,12 @@ const Navbar = () => {
 
   const [isOpen, setIsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
 
-  // Load saved theme
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("booknook-theme");
+  // One global theme state, shared by every route through the ThemeProvider.
+  const { resolvedTheme, setTheme } = useTheme();
 
-    if (savedTheme === "light" || savedTheme === "dark") {
-      setTheme(savedTheme);
-      document.documentElement.classList.toggle("dark", savedTheme === "dark");
-    } else {
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
-
-  // Change theme
   const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-
-    setTheme(newTheme);
-    localStorage.setItem("booknook-theme", newTheme);
-
-    document.documentElement.classList.toggle("dark", newTheme === "dark");
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 
   // Navigation links based on login status
@@ -83,12 +68,12 @@ const Navbar = () => {
   // Avoid showing logged-out navigation while session loads
   if (isPending) {
     return (
-      <header className="sticky top-0 z-50 h-22 border-b border-[#334155] bg-[#0F172A]" />
+      <header className="sticky top-0 z-50 h-22 border-b border-border bg-background" />
     );
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#334155] bg-[#0F172A]">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background">
       <nav className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
         <div className="flex h-22 items-center justify-between">
           {/* LOGO + DESKTOP NAVIGATION */}
@@ -99,15 +84,15 @@ const Navbar = () => {
               onClick={() => setIsOpen(false)}
               className="flex shrink-0 items-center gap-3"
             >
-              <div className="flex h-13.5 w-13.5 items-center justify-center rounded-xl bg-[#4F46E5]">
+              <div className="flex h-13.5 w-13.5 items-center justify-center rounded-xl bg-primary">
                 <BookOpen
                   size={28}
                   strokeWidth={2.2}
-                  className="text-[#F8FAFC]"
+                  className="text-primary-foreground"
                 />
               </div>
 
-              <span className="font-serif text-[27px] font-bold tracking-tight text-[#F8FAFC] sm:text-[30px]">
+              <span className="font-serif text-[27px] font-bold tracking-tight text-foreground sm:text-[30px]">
                 BookNook
               </span>
             </Link>
@@ -120,8 +105,8 @@ const Navbar = () => {
                   href={link.href}
                   className={`whitespace-nowrap text-[16px] font-medium transition-colors duration-200 xl:text-[17px] ${
                     isActive(link.href)
-                      ? "text-[#818CF8]"
-                      : "text-[#94A3B8] hover:text-[#818CF8]"
+                      ? "text-accent"
+                      : "text-muted-foreground hover:text-accent"
                   }`}
                 >
                   {link.name}
@@ -137,9 +122,12 @@ const Navbar = () => {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="text-[#F8FAFC] transition hover:text-[#818CF8]"
+              className="text-foreground transition hover:text-accent"
             >
-              {theme === "dark" ? <Sun size={28} /> : <Moon size={26} />}
+              {/* Both icons are rendered on the server; CSS picks the visible
+                  one from the global `.dark` class. No hydration mismatch. */}
+              <Sun size={28} className="hidden dark:block" aria-hidden="true" />
+              <Moon size={26} className="dark:hidden" aria-hidden="true" />
             </button>
 
             {user ? (
@@ -156,11 +144,11 @@ const Navbar = () => {
                     <img
                       src={user.image}
                       alt={user.name || "User"}
-                      className="h-14 w-14 rounded-full border-4 border-[#334155] object-cover"
+                      className="h-14 w-14 rounded-full border-4 border-border object-cover"
                     />
                   ) : (
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#334155] bg-[#1E293B]">
-                      <UserRound size={30} className="text-[#F8FAFC]" />
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-border bg-card">
+                      <UserRound size={30} className="text-foreground" />
                     </div>
                   )}
                 </button>
@@ -175,12 +163,12 @@ const Navbar = () => {
                       className="fixed inset-0 z-40 cursor-default"
                     />
 
-                    <div className="absolute right-0 top-17 z-50 w-90 max-w-[calc(100vw-32px)] overflow-hidden rounded-2xl border border-[#334155] bg-[#1E293B] shadow-xl">
-                      <div className="border-b border-[#334155] px-5 py-4">
-                        <p className="truncate text-[20px] font-medium text-[#94A3B8]">
+                    <div className="absolute right-0 top-17 z-50 w-90 max-w-[calc(100vw-32px)] overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
+                      <div className="border-b border-border px-5 py-4">
+                        <p className="truncate text-[20px] font-medium text-muted-foreground">
                           {user.name}
                         </p>
-                        <p className="mt-1 truncate text-sm text-[#94A3B8]">
+                        <p className="mt-1 truncate text-sm text-muted-foreground">
                           {user.email}
                         </p>
                       </div>
@@ -188,7 +176,7 @@ const Navbar = () => {
                       <Link
                         href="/my-profile"
                         onClick={() => setProfileOpen(false)}
-                        className="block px-5 py-4 text-xl text-[#F8FAFC] transition hover:bg-[#334155]"
+                        className="block px-5 py-4 text-xl text-foreground transition hover:bg-surface"
                       >
                         My Profile
                       </Link>
@@ -196,7 +184,7 @@ const Navbar = () => {
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="block w-full px-5 py-4 text-left text-xl text-[#F8FAFC] transition hover:bg-[#334155]"
+                        className="block w-full px-5 py-4 text-left text-xl text-foreground transition hover:bg-surface"
                       >
                         Logout
                       </button>
@@ -211,8 +199,8 @@ const Navbar = () => {
                   href="/log-in"
                   className={`rounded-xl border px-5 py-2.5 text-base font-medium transition ${
                     pathname === "/log-in"
-                      ? "border-[#818CF8] text-[#818CF8]"
-                      : "border-[#334155] text-[#F8FAFC] hover:border-[#818CF8] hover:text-[#818CF8]"
+                      ? "border-accent text-accent"
+                      : "border-border text-foreground hover:border-accent hover:text-accent"
                   }`}
                 >
                   Login
@@ -220,10 +208,10 @@ const Navbar = () => {
 
                 <Link
                   href="/register"
-                  className={`rounded-xl px-5 py-2.5 text-base font-medium text-[#F8FAFC] transition ${
+                  className={`rounded-xl px-5 py-2.5 text-base font-medium text-primary-foreground transition ${
                     pathname === "/register"
-                      ? "bg-[#4338CA]"
-                      : "bg-[#4F46E5] hover:bg-[#4338CA]"
+                      ? "bg-primary-hover"
+                      : "bg-primary hover:bg-primary-hover"
                   }`}
                 >
                   Register
@@ -237,7 +225,7 @@ const Navbar = () => {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-[#F8FAFC] transition hover:text-[#818CF8] lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground transition hover:text-accent lg:hidden"
           >
             {isOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
@@ -249,35 +237,42 @@ const Navbar = () => {
             isOpen ? "max-h-175 pb-5 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="flex flex-col gap-2 border-t border-[#334155] pt-4">
+          <div className="flex flex-col gap-2 border-t border-border pt-4">
             {/* MOBILE THEME BUTTON */}
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex items-center gap-3 rounded-lg px-4 py-3 text-left text-[#F8FAFC] hover:bg-[#334155]"
+              aria-label="Toggle theme"
+              className="flex items-center gap-3 rounded-lg px-4 py-3 text-left text-foreground hover:bg-surface"
             >
-              {theme === "dark" ? <Sun size={21} /> : <Moon size={21} />}
-              {theme === "dark" ? "Light Mode" : "Dark Mode"}
+              <Sun
+                size={21}
+                className="hidden dark:block"
+                aria-hidden="true"
+              />
+              <Moon size={21} className="dark:hidden" aria-hidden="true" />
+              <span className="hidden dark:inline">Light Mode</span>
+              <span className="dark:hidden">Dark Mode</span>
             </button>
 
             {/* MOBILE PROFILE */}
             {user && (
-              <div className="mb-2 flex items-center gap-3 rounded-lg bg-[#1E293B] p-3">
+              <div className="mb-2 flex items-center gap-3 rounded-lg bg-card p-3">
                 {user.image ? (
                   <img
                     src={user.image}
                     alt={user.name || "User"}
-                    className="h-12 w-12 rounded-full border-2 border-[#334155] object-cover"
+                    className="h-12 w-12 rounded-full border-2 border-border object-cover"
                   />
                 ) : (
-                  <UserRound size={38} className="text-[#F8FAFC]" />
+                  <UserRound size={38} className="text-foreground" />
                 )}
 
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#F8FAFC]">
+                  <p className="truncate text-sm font-semibold text-foreground">
                     {user.name}
                   </p>
-                  <p className="truncate text-xs text-[#94A3B8]">
+                  <p className="truncate text-xs text-muted-foreground">
                     {user.email}
                   </p>
                 </div>
@@ -292,8 +287,8 @@ const Navbar = () => {
                 onClick={() => setIsOpen(false)}
                 className={`rounded-lg px-4 py-3 text-base font-medium transition-colors ${
                   isActive(link.href)
-                    ? "bg-[#818CF8]/10 text-[#818CF8]"
-                    : "text-[#94A3B8] hover:bg-[#334155] hover:text-[#818CF8]"
+                    ? "bg-accent/10 text-accent"
+                    : "text-muted-foreground hover:bg-surface hover:text-accent"
                 }`}
               >
                 {link.name}
@@ -306,7 +301,7 @@ const Navbar = () => {
                 <Link
                   href="/my-profile"
                   onClick={() => setIsOpen(false)}
-                  className="rounded-lg px-4 py-3 text-base text-[#F8FAFC] hover:bg-[#334155]"
+                  className="rounded-lg px-4 py-3 text-base text-foreground hover:bg-surface"
                 >
                   My Profile
                 </Link>
@@ -314,17 +309,17 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="rounded-lg px-4 py-3 text-left text-base text-[#EF4444] hover:bg-[#EF4444]/10"
+                  className="rounded-lg px-4 py-3 text-left text-base text-destructive hover:bg-destructive/10"
                 >
                   Logout
                 </button>
               </>
             ) : (
-              <div className="mt-2 flex gap-3 border-t border-[#334155] pt-4">
+              <div className="mt-2 flex gap-3 border-t border-border pt-4">
                 <Link
                   href="/log-in"
                   onClick={() => setIsOpen(false)}
-                  className="flex-1 rounded-xl border border-[#334155] px-4 py-3 text-center font-medium text-[#F8FAFC] transition hover:border-[#818CF8]"
+                  className="flex-1 rounded-xl border border-border px-4 py-3 text-center font-medium text-foreground transition hover:border-accent"
                 >
                   Login
                 </Link>
@@ -332,7 +327,7 @@ const Navbar = () => {
                 <Link
                   href="/register"
                   onClick={() => setIsOpen(false)}
-                  className="flex-1 rounded-xl bg-[#4F46E5] px-4 py-3 text-center font-medium text-[#F8FAFC] transition hover:bg-[#4338CA]"
+                  className="flex-1 rounded-xl bg-primary px-4 py-3 text-center font-medium text-primary-foreground transition hover:bg-primary-hover"
                 >
                   Register
                 </Link>

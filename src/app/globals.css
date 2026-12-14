@@ -13,6 +13,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -27,6 +28,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-overlay: var(--overlay);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -52,15 +55,21 @@
   --secondary-foreground: #f8fafc;
   --muted: color-mix(in srgb, #94a3b8 22%, #f8fafc);
   --muted-foreground: #64748b;
-  --accent: #818cf8;
-  --accent-foreground: #0f172a;
-  --destructive: #ef4444;
+  /* Darker accents keep links and step labels readable on light surfaces. */
+  --accent: #4f46e5;
+  --accent-foreground: #f8fafc;
+  --destructive: #dc2626;
   --destructive-foreground: #f8fafc;
-  --success: #22c55e;
-  --success-foreground: #0f172a;
+  --success: #16a34a;
+  --success-foreground: #f8fafc;
   --border: color-mix(in srgb, #64748b 35%, #f8fafc);
   --input: color-mix(in srgb, #64748b 35%, #f8fafc);
   --ring: #818cf8;
+  /* Subtle raised surface: badges, placeholders and hover states. */
+  --surface: color-mix(in srgb, #64748b 18%, #f8fafc);
+  /* Modal scrim stays dark in both themes for contrast. */
+  --overlay: rgb(15 23 42 / 0.6);
+  color-scheme: light;
   --sidebar: color-mix(in srgb, #94a3b8 12%, #f8fafc);
   --sidebar-foreground: #0f172a;
   --sidebar-primary: #4f46e5;
@@ -95,6 +104,9 @@
   --border: #334155;
   --input: #334155;
   --ring: #818cf8;
+  --surface: #334155;
+  --overlay: rgb(15 23 42 / 0.7);
+  color-scheme: dark;
   --sidebar: #1e293b;
   --sidebar-foreground: #f8fafc;
   --sidebar-primary: #4f46e5;

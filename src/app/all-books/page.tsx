@@ -85,7 +85,7 @@ function AllBooksContent() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0F172A] px-4 py-10 text-[#F8FAFC] sm:px-6 lg:px-10">
+    <main className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1600px]">
         {/* Header */}
         <div className="mb-10 text-center">
@@ -93,7 +93,7 @@ function AllBooksContent() {
             {selectedCategory ? `${selectedCategory} Books` : "All Books"}
           </h1>
 
-          <p className="mt-3 text-sm text-[#94A3B8] sm:text-base">
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
             {selectedCategory
               ? `Explore our ${selectedCategory} book collection.`
               : "Explore our complete book collection."}
@@ -104,7 +104,7 @@ function AllBooksContent() {
             <button
               type="button"
               onClick={clearCategory}
-              className="mt-4 rounded-lg border border-[#334155] px-4 py-2 text-sm text-[#818CF8] transition hover:border-[#818CF8] hover:bg-[#1E293B]"
+              className="mt-4 rounded-lg border border-border px-4 py-2 text-sm text-accent transition hover:border-accent hover:bg-card"
             >
               View All Books
             </button>
@@ -113,7 +113,7 @@ function AllBooksContent() {
 
         {/* Total Books */}
         {!loading && !error && (
-          <p className="mb-5 text-sm text-[#94A3B8]">
+          <p className="mb-5 text-sm text-muted-foreground">
             Showing {filteredBooks.length} books
             {selectedCategory && ` in ${selectedCategory}`}
           </p>
@@ -122,19 +122,19 @@ function AllBooksContent() {
         {/* Loading */}
         {loading && (
           <div className="flex min-h-75 items-center justify-center">
-            <p className="text-lg text-[#818CF8]">Loading books...</p>
+            <p className="text-lg text-accent">Loading books...</p>
           </div>
         )}
 
         {/* Error */}
         {!loading && error && (
           <div className="flex min-h-75 flex-col items-center justify-center gap-4">
-            <p className="text-center text-[#EF4444]">{error}</p>
+            <p className="text-center text-destructive">{error}</p>
 
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-lg bg-[#4F46E5] px-6 py-2 text-sm font-medium text-[#F8FAFC] hover:bg-[#4338CA]"
+              className="rounded-lg bg-primary px-6 py-2 text-sm font-medium text-primary-foreground hover:bg-primary-hover"
             >
               Try Again
             </button>
@@ -144,7 +144,7 @@ function AllBooksContent() {
         {/* Empty State */}
         {!loading && !error && filteredBooks.length === 0 && (
           <div className="flex min-h-75 flex-col items-center justify-center gap-4">
-            <p className="text-center text-[#94A3B8]">
+            <p className="text-center text-muted-foreground">
               {selectedCategory
                 ? `No books found in ${selectedCategory} category.`
                 : "No books found."}
@@ -154,7 +154,7 @@ function AllBooksContent() {
               <button
                 type="button"
                 onClick={clearCategory}
-                className="rounded-lg bg-[#4F46E5] px-5 py-2 text-sm font-medium text-[#F8FAFC] transition hover:bg-[#4338CA]"
+                className="rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover"
               >
                 Browse All Books
               </button>
@@ -168,10 +168,10 @@ function AllBooksContent() {
             {filteredBooks.map((book) => (
               <div
                 key={book._id}
-                className="group overflow-hidden rounded-md border border-[#334155] bg-[#1E293B] transition-all duration-300 hover:-translate-y-1 hover:border-[#818CF8]/60"
+                className="group overflow-hidden rounded-md border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
               >
                 {/* Book Image */}
-                <div className="h-55 w-full overflow-hidden bg-[#1E293B] sm:h-62.5 md:h-70">
+                <div className="h-55 w-full overflow-hidden bg-card sm:h-62.5 md:h-70">
                   {book.image ? (
                     <Image
                       width={500}
@@ -181,7 +181,7 @@ function AllBooksContent() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-sm text-[#94A3B8]">
+                    <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
                       No Image Available
                     </div>
                   )}
@@ -190,14 +190,14 @@ function AllBooksContent() {
                 {/* Book Information */}
                 <div className="flex min-w-0 flex-col p-2.5">
                   {/* Category */}
-                  <span className="mb-2 w-fit rounded-full bg-[#334155] px-2 py-0.5 text-[9px] text-[#F8FAFC]">
+                  <span className="mb-2 w-fit rounded-full bg-surface px-2 py-0.5 text-[9px] text-foreground">
                     {book.category}
                   </span>
 
                   {/* Title */}
                   <h2
                     title={book.title}
-                    className="truncate font-serif text-xs font-semibold text-[#F8FAFC] sm:text-sm"
+                    className="truncate font-serif text-xs font-semibold text-foreground sm:text-sm"
                   >
                     {book.title}
                   </h2>
@@ -205,7 +205,7 @@ function AllBooksContent() {
                   {/* Author */}
                   <p
                     title={book.author}
-                    className="mt-2 truncate text-[10px] text-[#94A3B8] sm:text-xs"
+                    className="mt-2 truncate text-[10px] text-muted-foreground sm:text-xs"
                   >
                     by {book.author}
                   </p>
@@ -213,7 +213,7 @@ function AllBooksContent() {
                   {/* View Details */}
                   <Link
                     href={`/all-books/${book._id}`}
-                    className="mt-2 flex h-7 w-full items-center justify-center rounded bg-[#4F46E5] text-[10px] font-medium text-[#F8FAFC] transition hover:bg-[#4338CA] sm:text-xs"
+                    className="mt-2 flex h-7 w-full items-center justify-center rounded bg-primary text-[10px] font-medium text-primary-foreground transition hover:bg-primary-hover sm:text-xs"
                   >
                     View Details
                   </Link>
@@ -232,7 +232,7 @@ export default function AllBooksPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#0F172A] text-[#818CF8]">
+        <main className="flex min-h-screen items-center justify-center bg-background text-accent">
           Loading books...
         </main>
       }

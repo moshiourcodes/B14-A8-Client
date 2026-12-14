@@ -54,7 +54,7 @@ export default function NewArrivals() {
   }, []);
 
   return (
-    <section className="bg-[#0F172A] px-4 py-12 text-[#F8FAFC] sm:px-6 lg:px-10">
+    <section className="bg-background px-4 py-12 text-foreground sm:px-6 lg:px-10">
       <div className="mx-auto max-w-302.5">
         {/* Section Header */}
         <div className="mb-8 text-center">
@@ -62,14 +62,14 @@ export default function NewArrivals() {
             New Arrivals
           </h2>
 
-          <p className="mt-2 text-xs text-[#94A3B8] sm:text-sm">
+          <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
             The latest books added by our readers.
           </p>
         </div>
 
         {/* Loading */}
         {loading && (
-          <div className="py-20 text-center text-[#818CF8]">
+          <div className="py-20 text-center text-accent">
             Loading new arrivals...
           </div>
         )}
@@ -80,10 +80,10 @@ export default function NewArrivals() {
             {books.map((book) => (
               <div
                 key={book._id}
-                className="group overflow-hidden rounded-md border border-[#334155] bg-[#1E293B] transition duration-300 hover:-translate-y-1 hover:border-[#818CF8]"
+                className="group overflow-hidden rounded-md border border-border bg-card transition duration-300 hover:-translate-y-1 hover:border-accent"
               >
                 {/* Book Image */}
-                <div className="relative h-55 overflow-hidden bg-[#1E293B] sm:h-65 md:h-70">
+                <div className="relative h-55 overflow-hidden bg-card sm:h-65 md:h-70">
                   {book.image ? (
                     <Image
                       src={book.image}
@@ -94,7 +94,7 @@ export default function NewArrivals() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-xs text-[#94A3B8]">
+                    <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
                       No Image Available
                     </div>
                   )}
@@ -103,7 +103,7 @@ export default function NewArrivals() {
                 {/* Book Details */}
                 <div className="flex flex-col p-2.5">
                   {/* Category */}
-                  <span className="mb-2 w-fit rounded-full bg-[#334155] px-2 py-0.5 text-[9px] text-[#F8FAFC]">
+                  <span className="mb-2 w-fit rounded-full bg-surface px-2 py-0.5 text-[9px] text-foreground">
                     {book.category}
                   </span>
 
@@ -118,7 +118,7 @@ export default function NewArrivals() {
                   {/* Author */}
                   <p
                     title={book.author}
-                    className="mt-2 truncate text-[10px] text-[#94A3B8] sm:text-xs"
+                    className="mt-2 truncate text-[10px] text-muted-foreground sm:text-xs"
                   >
                     by {book.author}
                   </p>
@@ -126,7 +126,7 @@ export default function NewArrivals() {
                   {/* View Details */}
                   <Link
                     href={`/all-books/${book._id}`}
-                    className="mt-2 flex h-7 items-center justify-center rounded bg-[#4F46E5] text-[10px] font-medium text-[#F8FAFC] transition hover:bg-[#4338CA] sm:text-xs"
+                    className="mt-2 flex h-7 items-center justify-center rounded bg-primary text-[10px] font-medium text-primary-foreground transition hover:bg-primary-hover sm:text-xs"
                   >
                     View Details
                   </Link>
@@ -138,7 +138,7 @@ export default function NewArrivals() {
 
         {/* No Books */}
         {!loading && books.length === 0 && (
-          <p className="py-12 text-center text-sm text-[#94A3B8]">
+          <p className="py-12 text-center text-sm text-muted-foreground">
             No books available yet.
           </p>
         )}
@@ -147,7 +147,7 @@ export default function NewArrivals() {
         <div className="mt-8 flex justify-center">
           <Link
             href="/all-books"
-            className="rounded-md border border-[#334155] bg-[#1E293B] px-4 py-2 text-xs font-medium text-[#F8FAFC] transition hover:border-[#818CF8] hover:bg-[#334155]"
+            className="rounded-md border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:border-accent hover:bg-surface"
           >
             See All Books
           </Link>
