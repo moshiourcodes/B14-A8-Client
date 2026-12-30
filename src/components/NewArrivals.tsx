@@ -25,11 +25,18 @@ interface BooksResponse {
 export default function NewArrivals() {
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchBooks = async () => {
       try {
-        const response = await apiFetch("http://localhost:5000/books", {
+        setLoading(true);
+        setError("");
+
+        const response = await apiFetch(`${process.env.NEXT_PUBLIC_BASE_URL}/books`, {
           cache: "no-store",
         });
 
@@ -39,19 +46,31 @@ export default function NewArrivals() {
 
         const data: BooksResponse = await response.json();
 
-        const allBooks = data.books || [];
+        const allBooks = Array.isArray(data.books) ? data.books : [];
 
         // Latest 10 books
-        setBooks(allBooks.slice(0, 10));
+        if (isMounted) {
+          setBooks(allBooks.slice(0, 10));
+        }
       } catch (error) {
         console.error("Error fetching new arrivals:", error);
+
+        if (isMounted) {
+          setError("Unable to load new arrivals. Please try again.");
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchBooks();
-  }, []);
+
+    return () => {
+      isMounted = false;
+    };
+  }, [retryCount]);
 
   return (
     <section className="bg-background px-4 py-12 text-foreground sm:px-6 lg:px-10">
@@ -136,8 +155,23 @@ export default function NewArrivals() {
           </div>
         )}
 
+        {/* Error */}
+        {!loading && error && (
+          <div className="flex flex-col items-center gap-3 py-12 text-center">
+            <p className="text-sm text-destructive">{error}</p>
+
+            <button
+              type="button"
+              onClick={() => setRetryCount((count) => count + 1)}
+              className="rounded-md border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:border-accent hover:bg-surface"
+            >
+              Try Again
+            </button>
+          </div>
+        )}
+
         {/* No Books */}
-        {!loading && books.length === 0 && (
+        {!loading && !error && books.length === 0 && (
           <p className="py-12 text-center text-sm text-muted-foreground">
             No books available yet.
           </p>

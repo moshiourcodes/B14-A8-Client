@@ -3,10 +3,12 @@
 import Image from "next/image";
 import { FormEvent, useState } from "react";
 import { apiFetch } from "@/lib/api-client";
+import { authClient } from "@/lib/auth-client";
 import { useRequireAuth } from "@/lib/use-require-auth";
 
 const AddBookPage = () => {
   const { isPending } = useRequireAuth();
+  const { data: session } = authClient.useSession();
   const [imageUrl, setImageUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -23,15 +25,14 @@ const AddBookPage = () => {
       copies: Number(formData.get("copies")),
       image: String(formData.get("image") || "").trim(),
       description: String(formData.get("description") || "").trim(),
-      username: String(formData.get("username") || "").trim(),
-      email: String(formData.get("email") || "").trim(),
     };
 
     try {
       setIsSubmitting(true);
 
-      const res = await apiFetch("http://localhost:5000/add-book", {
+      const res = await apiFetch(`${process.env.NEXT_PUBLIC_BASE_URL}/add-book`, {
         method: "POST",
+        auth: true,
         headers: {
           "Content-Type": "application/json",
         },
@@ -64,7 +65,7 @@ const AddBookPage = () => {
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* Page Header */}
-      <section className="h-[166px] border-b border-border bg-card">
+      <section className="h-41.5 border-b border-border bg-card">
         <div className="flex h-full flex-col items-center justify-center px-4">
           <h1 className="font-serif text-[36px] font-bold leading-tight">
             Add a Book
@@ -78,7 +79,7 @@ const AddBookPage = () => {
 
       {/* Add Book Form */}
       <section className="px-4 pb-16 pt-11">
-        <div className="mx-auto w-full max-w-[736px]">
+        <div className="mx-auto w-full max-w-184">
           <form onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
               {/* Book Title */}
@@ -197,7 +198,7 @@ const AddBookPage = () => {
                     height={250}
                     unoptimized
                     alt="Book preview"
-                    className="h-[180px] w-[130px] rounded-lg border border-border object-cover"
+                    className="h-45 w-32.5 rounded-lg border border-border object-cover"
                   />
                 </div>
               )}
@@ -236,8 +237,8 @@ const AddBookPage = () => {
                   id="username"
                   name="username"
                   type="text"
-                  placeholder="Enter your name"
-                  defaultValue="Moshiour Rahman"
+                  value={session?.user.name || ""}
+                  readOnly
                   className="h-10 w-full rounded-[9px] border border-border bg-card px-3 text-[14px] text-foreground outline-none focus:border-ring"
                 />
               </div>
@@ -255,8 +256,8 @@ const AddBookPage = () => {
                   id="email"
                   name="email"
                   type="email"
-                  placeholder="Enter your email"
-                  defaultValue="rmoshiour32@gmail.com"
+                  value={session?.user.email || ""}
+                  readOnly
                   className="h-10 w-full rounded-[9px] border border-border bg-card px-3 text-[14px] text-foreground outline-none focus:border-ring"
                 />
               </div>

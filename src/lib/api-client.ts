@@ -16,16 +16,27 @@ export async function getJwtToken(): Promise<string | null> {
   return data.token;
 }
 
+type ApiFetchInit = RequestInit & {
+  // Set to true only for endpoints that require an authenticated user.
+  auth?: boolean;
+};
+
 export async function apiFetch(
   input: RequestInfo | URL,
-  init?: RequestInit
+  init?: ApiFetchInit
 ): Promise<Response> {
-  const token = await getJwtToken();
-  const headers = new Headers(init?.headers);
+  const { auth = false, ...fetchInit } = init ?? {};
+  const headers = new Headers(fetchInit.headers);
 
-  if (token) {
+  if (auth) {
+    const token = await getJwtToken();
+
+    if (!token) {
+      throw new Error("Authentication required. Please sign in again.");
+    }
+
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  return fetch(input, { ...init, headers });
+  return fetch(input, { ...fetchInit, headers });
 }

@@ -70,11 +70,12 @@ export default function MyBorrowsPage() {
         setError("");
 
         const response = await apiFetch(
-          `http://localhost:5000/my-borrows?email=${encodeURIComponent(
+          `${process.env.NEXT_PUBLIC_BASE_URL}/my-borrows?email=${encodeURIComponent(
             user.email
           )}`,
           {
             cache: "no-store",
+            auth: true,
           }
         );
 
@@ -125,8 +126,9 @@ export default function MyBorrowsPage() {
       setReturningId(borrowId);
       setError("");
 
-      const response = await apiFetch("http://localhost:5000/return-book", {
+      const response = await apiFetch(`${process.env.NEXT_PUBLIC_BASE_URL}/return-book`, {
         method: "POST",
+        auth: true,
         headers: {
           "Content-Type": "application/json",
         },
@@ -347,7 +349,7 @@ export default function MyBorrowsPage() {
                   )}
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="break-words font-semibold">
+                    <h3 className="wrap-break-word font-semibold">
                       {book.title}
                     </h3>
 

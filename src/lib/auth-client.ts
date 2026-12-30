@@ -2,8 +2,8 @@ import { createAuthClient } from "better-auth/react";
 import { jwtClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
-  // Your frontend and Better Auth API are both on localhost:3000.
-  baseURL: "http://localhost:3000",
+  // When unset, Better Auth uses the same-origin /api/auth endpoint.
+  baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
   plugins: [jwtClient()],
 });
 

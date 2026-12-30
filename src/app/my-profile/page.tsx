@@ -20,7 +20,7 @@ export default function MyProfilePage() {
     );
   }
 
-  // If user is not logged in
+ 
   if (!user) {
     return (
       <main className="flex min-h-[calc(100vh-88px)] items-center justify-center bg-background text-foreground">

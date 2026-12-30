@@ -75,7 +75,7 @@ export default function BookDetailsPage() {
         setLoading(true);
         setError("");
 
-        const response = await apiFetch("http://localhost:5000/books", {
+        const response = await apiFetch(`${process.env.NEXT_PUBLIC_BASE_URL}/books`, {
           cache: "no-store",
         });
 
@@ -149,8 +149,9 @@ export default function BookDetailsPage() {
     setMessage("");
 
     try {
-      const response = await apiFetch("http://localhost:5000/borrow-book", {
+      const response = await apiFetch(`${process.env.NEXT_PUBLIC_BASE_URL}/borrow-book`, {
         method: "POST",
+        auth: true,
         headers: {
           "Content-Type": "application/json",
         },
@@ -242,10 +243,10 @@ export default function BookDetailsPage() {
 
   return (
     <main className="min-h-screen bg-background px-4 py-10 text-foreground sm:px-6 lg:px-10">
-      <div className="mx-auto max-w-[1410px]">
+      <div className="mx-auto max-w-352.5">
         <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-10 lg:gap-12">
           {/* Book Image */}
-          <div className="mx-auto aspect-[3/4] w-full max-w-[550px] overflow-hidden rounded-md border border-border bg-card md:mx-0">
+          <div className="mx-auto aspect-3/4 w-full max-w-137.5 overflow-hidden rounded-md border border-border bg-card md:mx-0">
             {book.image ? (
               <img
                 src={book.image}
@@ -355,7 +356,7 @@ export default function BookDetailsPage() {
             }
           }}
         >
-          <div className="w-full max-w-[510px] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
+          <div className="w-full max-w-127.5 overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 pt-5">
               <h2 className="font-serif text-xl font-semibold">

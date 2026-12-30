@@ -41,7 +41,7 @@ function AllBooksContent() {
         setLoading(true);
         setError("");
 
-        const response = await apiFetch("http://localhost:5000/books", {
+        const response = await apiFetch(`${process.env.NEXT_PUBLIC_BASE_URL}/books`, {
           cache: "no-store",
         });
 
